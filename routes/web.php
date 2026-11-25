@@ -3,6 +3,8 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\EmployeeController;
+use App\Http\Controllers\RoomController;
 
 // Halaman utama MeetSpace
 Route::get('/', function () {
@@ -33,22 +35,28 @@ Route::post('/logout', [AuthController::class, 'logout'])
     ->name('logout');
 
 // Route khusus Admin
+
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/dashboard', [AdminController::class, 'dashboard'])->name('dashboard');
 
-    // Dashboard Admin
-    Route::get('/dashboard', [AdminController::class, 'dashboard'])
-        ->name('dashboard');
+    Route::get('/registrations', [AdminController::class, 'registrations'])->name('registrations');
 
-    // Daftar pendaftaran karyawan
-    Route::get('/registrations', [AdminController::class, 'registrations'])
-        ->name('registrations');
+    Route::patch('/registrations/{user}/approve', [AdminController::class, 'approveRegistration'])->name('registrations.approve');
 
-    // Menyetujui pendaftaran
-    Route::patch('/registrations/{user}/approve', [AdminController::class, 'approveRegistration'])
-        ->name('registrations.approve');
+    Route::patch('/registrations/{user}/reject', [AdminController::class, 'rejectRegistration'])->name('registrations.reject');
 
-    // Menolak pendaftaran
-    Route::patch('/registrations/{user}/reject', [AdminController::class, 'rejectRegistration'])
-        ->name('registrations.reject');
-
+    Route::resource('rooms', RoomController::class)->except([
+        'show'
+    ]);
 });
+
+
+
+// Route khusus Karyawan
+
+Route::middleware(['auth', 'employee'])->prefix('employee')->name('employee.')->group(function () {
+    Route::get('/dashboard', [EmployeeController::class, 'dashboard'])->name('dashboard');
+
+     Route::get('/rooms', [EmployeeController::class, 'rooms'])->name('rooms');
+});
+
