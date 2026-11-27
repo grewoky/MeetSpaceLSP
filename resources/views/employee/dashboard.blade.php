@@ -35,10 +35,27 @@
     <!-- Konten Dashboard -->
     <main class="container py-5">
 
-        <div class="mb-4">
-            <h3 class="fw-bold">
-                Halo, {{ Auth::user()->name }}!
-            </h3>
+    <!-- Notifikasi -->
+    @if (session('success'))
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            {{ session('success') }}
+
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    @endif
+
+    @if (session('error'))
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            {{ session('error') }}
+
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    @endif
+
+    <div class="mb-4">
+        <h3 class="fw-bold">
+            Halo, {{ Auth::user()->name }}!
+        </h3>
 
             <p class="text-secondary">
                 Selamat datang di MeetSpace. Kelola kebutuhan ruang rapat kamu di sini.
@@ -61,7 +78,7 @@
                             Lihat informasi dan ketersediaan ruang rapat.
                         </p>
 
-                        <a href="#" class="btn btn-primary btn-sm">
+                        <a href="{{ route ('employee.rooms')}}" class="btn btn-primary btn-sm">
                             Lihat Ruangan
                         </a>
                     </div>
@@ -81,7 +98,7 @@
                             Lihat status pemesanan ruang rapat kamu.
                         </p>
 
-                        <a href="#" class="btn btn-primary btn-sm">
+                        <a href="{{ route('employee.bookings.index') }}" class="btn btn-primary btn-sm">
                             Lihat Pemesanan
                         </a>
                     </div>

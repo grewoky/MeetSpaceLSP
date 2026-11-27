@@ -5,6 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\RoomController;
+use App\Http\Controllers\BookingController;
 
 // Halaman utama MeetSpace
 Route::get('/', function () {
@@ -58,5 +59,13 @@ Route::middleware(['auth', 'employee'])->prefix('employee')->name('employee.')->
     Route::get('/dashboard', [EmployeeController::class, 'dashboard'])->name('dashboard');
 
      Route::get('/rooms', [EmployeeController::class, 'rooms'])->name('rooms');
+     
+     Route::get('/bookings/create', [BookingController::class, 'create'])->name('bookings.create');
+
+     Route::post('/bookings', [BookingController::class, 'store'])
+    ->name('bookings.store');
+
+    Route::get('/bookings', [BookingController::class, 'index'])
+    ->name('bookings.index');
 });
 
