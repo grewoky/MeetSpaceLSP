@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Models\Booking;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
@@ -73,4 +74,50 @@ class AdminController extends Controller
         return redirect()->route('admin.registrations')
             ->with('success', 'Pendaftaran karyawan berhasil ditolak.');
     }
+
+    /**
+ * Menampilkan daftar pengajuan booking ruangan.
+ */
+        public function bookings(): View
+        {
+            $bookings = Booking::with(['user', 'room'])
+                ->latest()
+                ->get();
+
+            return view('admin.bookings', compact('bookings'));
+        }
+
+        /**
+ * Menyetujui pengajuan booking.
+ */
+public function approveBooking(Booking $booking): RedirectResponse
+{
+    if ($booking->status !== 'pending') {
+        return redirect()->route('admin.bookings')
+            ->with('error', 'Booking ini sudah diproses sebelumnya.');
+    }
+
+    $booking->status = 'approved';
+    $booking->save();
+
+    return redirect()->route('admin.bookings')
+        ->with('success', 'Booking berhasil disetujui.');
+}
+
+/**
+ * Menolak pengajuan booking.
+ */
+public function rejectBooking(Booking $booking): RedirectResponse
+{
+    if ($booking->status !== 'pending') {
+        return redirect()->route('admin.bookings')
+            ->with('error', 'Booking ini sudah diproses sebelumnya.');
+    }
+
+    $booking->status = 'rejected';
+    $booking->save();
+
+    return redirect()->route('admin.bookings')
+        ->with('success', 'Booking berhasil ditolak.');
+}
 }

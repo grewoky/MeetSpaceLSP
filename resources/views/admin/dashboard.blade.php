@@ -76,7 +76,8 @@
 
         </div>
 
-        <div class="card border-0 shadow-sm rounded-4 mt-4">
+        
+                        <div class="card border-0 shadow-sm rounded-4 mt-4">
             <div class="card-body p-4">
                 <h5 class="fw-bold mb-2">Verifikasi Pendaftaran</h5>
                 <p class="text-secondary">
@@ -87,6 +88,24 @@
                    class="btn btn-primary">
                     Kelola Pendaftaran
                 </a>
+            </div>
+        </div>
+
+                <!-- Manajemen Booking -->
+        <div class="card border-0 shadow-sm rounded-4 mt-4">
+            <div class="card-body p-4">
+                <h5 class="fw-bold mb-2">Manajemen Booking</h5>
+
+                <p class="text-secondary">
+                    Periksa, setujui, atau tolak pengajuan pemesanan ruang rapat dari karyawan.
+                </p>
+
+                <a href="{{ route('admin.bookings') }}"
+                   class="btn btn-primary">
+                    Kelola Booking
+                </a>
+            </div>
+        </div>
             </div>
         </div>
 

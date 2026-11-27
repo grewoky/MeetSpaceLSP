@@ -25,13 +25,19 @@
         <div class="mb-4">
             <h2 class="fw-bold">Riwayat Pemesanan Saya</h2>
             <p class="text-secondary">
-                Pantau semua pengajuan booking ruang rapat kamu.
+                Pantau semua pengajuan booking ruang rapat dan status pembayaran kamu.
             </p>
         </div>
 
         @if (session('success'))
             <div class="alert alert-success">
                 {{ session('success') }}
+            </div>
+        @endif
+
+        @if (session('error'))
+            <div class="alert alert-danger">
+                {{ session('error') }}
             </div>
         @endif
 
@@ -60,7 +66,9 @@
                                     <th>Tanggal</th>
                                     <th>Jam</th>
                                     <th>Durasi</th>
-                                    <th>Status</th>
+                                    <th>Status Booking</th>
+                                    <th>Pembayaran</th>
+                                    <th>Aksi</th>
                                 </tr>
                             </thead>
 
@@ -83,9 +91,12 @@
                                             {{ \Carbon\Carbon::parse($booking->end_time)->format('H:i') }}
                                         </td>
 
-                                        <td>    {{ \Carbon\Carbon::parse($booking->start_time)->diffInMinutes(\Carbon\Carbon::parse($booking->end_time)) / 60 }} Jam
-</td>
+                                        <td>
+                                            {{ \Carbon\Carbon::parse($booking->start_time)->diffInMinutes(\Carbon\Carbon::parse($booking->end_time)) / 60 }}
+                                            Jam
+                                        </td>
 
+                                        <!-- Status Booking -->
                                         <td>
                                             @if ($booking->status === 'pending')
                                                 <span class="badge bg-warning text-dark">Menunggu</span>
@@ -99,6 +110,50 @@
                                                 </span>
                                             @endif
                                         </td>
+
+                                        <!-- Status Pembayaran -->
+                                        <td>
+                                            @if ($booking->payment)
+                                                @if ($booking->payment->status === 'pending')
+                                                    <span class="badge bg-warning text-dark">
+                                                        Menunggu Verifikasi
+                                                    </span>
+                                                @elseif ($booking->payment->status === 'approved')
+                                                    <span class="badge bg-success">Lunas</span>
+                                                @elseif ($booking->payment->status === 'rejected')
+                                                    <span class="badge bg-danger">Ditolak</span>
+                                                @else
+                                                    <span class="badge bg-secondary">
+                                                        {{ ucfirst($booking->payment->status) }}
+                                                    </span>
+                                                @endif
+                                            @else
+                                                <span class="badge bg-secondary">Belum Bayar</span>
+                                            @endif
+                                        </td>
+
+                                        <!-- Aksi Pembayaran -->
+                                        <td>
+                                            @if ($booking->status === 'approved')
+                                                @if (!$booking->payment || $booking->payment->status === 'rejected')
+                                                    <a href="{{ route('employee.payments.create', $booking->id) }}"
+                                                       class="btn btn-primary btn-sm">
+                                                        Bayar Sekarang
+                                                    </a>
+                                                @elseif ($booking->payment->status === 'pending')
+                                                    <span class="text-warning small fw-semibold">
+                                                        Menunggu Verifikasi
+                                                    </span>
+                                                @elseif ($booking->payment->status === 'approved')
+                                                    <span class="text-success small fw-semibold">
+                                                        Pembayaran Selesai
+                                                    </span>
+                                                @endif
+                                            @else
+                                                <span class="text-secondary small">-</span>
+                                            @endif
+                                        </td>
+
                                     </tr>
                                 @endforeach
                             </tbody>
