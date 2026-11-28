@@ -118,7 +118,7 @@
                             Lakukan konfirmasi pembayaran pemesanan.
                         </p>
 
-                        <a href="#" class="btn btn-primary btn-sm">
+                        <a href="{{ route('employee.payments.index') }}" class="btn btn-primary btn-sm">
                             Lihat Pembayaran
                         </a>
                     </div>
@@ -138,7 +138,7 @@
                             Baca informasi dan pengumuman terbaru.
                         </p>
 
-                        <a href="#" class="btn btn-primary btn-sm">
+                        <a href="{{ route('employee.announcements.index') }}" class="btn btn-primary btn-sm">
                             Lihat Pengumuman
                         </a>
                     </div>

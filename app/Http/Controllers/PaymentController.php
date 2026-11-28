@@ -10,6 +10,17 @@ use Illuminate\View\View;
 
 class PaymentController extends Controller
 {
+    // Menampilkan riwayat pembayaran karyawan
+    public function index(Request $request): View
+    {
+        $bookings = Booking::with(['room', 'payment'])
+            ->where('user_id', $request->user()->id)
+            ->latest()
+            ->get();
+
+        return view('employee.payments.index', compact('bookings'));
+    }
+
     // Menampilkan halaman pembayaran
     public function create(Request $request, Booking $booking): View|RedirectResponse
     {

@@ -39,6 +39,7 @@
             </p>
         </div>
 
+        <!-- Ringkasan Dashboard -->
         <div class="row g-4">
 
             <div class="col-md-4">
@@ -76,10 +77,11 @@
 
         </div>
 
-        
-                        <div class="card border-0 shadow-sm rounded-4 mt-4">
+        <!-- Verifikasi Pendaftaran -->
+        <div class="card border-0 shadow-sm rounded-4 mt-4">
             <div class="card-body p-4">
                 <h5 class="fw-bold mb-2">Verifikasi Pendaftaran</h5>
+
                 <p class="text-secondary">
                     Periksa dan kelola pendaftaran akun karyawan yang masuk.
                 </p>
@@ -91,7 +93,7 @@
             </div>
         </div>
 
-                <!-- Manajemen Booking -->
+        <!-- Manajemen Booking -->
         <div class="card border-0 shadow-sm rounded-4 mt-4">
             <div class="card-body p-4">
                 <h5 class="fw-bold mb-2">Manajemen Booking</h5>
@@ -106,6 +108,38 @@
                 </a>
             </div>
         </div>
+
+        <!-- Verifikasi Pembayaran -->
+        <div class="card border-0 shadow-sm rounded-4 mt-4">
+            <div class="card-body p-4">
+                <h5 class="fw-bold mb-2">Verifikasi Pembayaran</h5>
+
+                <p class="text-secondary">
+                    Periksa bukti pembayaran yang dikirim karyawan,
+                    kemudian setujui atau tolak pembayaran tersebut.
+                </p>
+
+                <a href="{{ route('admin.payments') }}"
+                   class="btn btn-primary">
+                    Kelola Pembayaran
+                </a>
+            </div>
+        </div>
+
+        <!-- Manajemen Pengumuman -->
+        <div class="card border-0 shadow-sm rounded-4 mt-4">
+            <div class="card-body p-4">
+                <h5 class="fw-bold mb-2">Manajemen Pengumuman</h5>
+
+                <p class="text-secondary">
+                    Buat, ubah, dan hapus pengumuman yang akan ditampilkan
+                    kepada seluruh karyawan.
+                </p>
+
+                <a href="{{ route('admin.announcements.index') }}"
+                   class="btn btn-primary">
+                    Kelola Pengumuman
+                </a>
             </div>
         </div>
 

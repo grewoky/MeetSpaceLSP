@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use App\Models\Booking;
+use App\Models\Payment;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
@@ -76,48 +77,95 @@ class AdminController extends Controller
     }
 
     /**
- * Menampilkan daftar pengajuan booking ruangan.
- */
-        public function bookings(): View
-        {
-            $bookings = Booking::with(['user', 'room'])
-                ->latest()
-                ->get();
+     * Menampilkan daftar pengajuan booking ruangan.
+     */
+    public function bookings(): View
+    {
+        $bookings = Booking::with(['user', 'room'])
+            ->latest()
+            ->get();
 
-            return view('admin.bookings', compact('bookings'));
+        return view('admin.bookings', compact('bookings'));
+    }
+
+    /**
+     * Menyetujui pengajuan booking.
+     */
+    public function approveBooking(Booking $booking): RedirectResponse
+    {
+        if ($booking->status !== 'pending') {
+            return redirect()->route('admin.bookings')
+                ->with('error', 'Booking ini sudah diproses sebelumnya.');
         }
 
-        /**
- * Menyetujui pengajuan booking.
- */
-public function approveBooking(Booking $booking): RedirectResponse
-{
-    if ($booking->status !== 'pending') {
+        $booking->status = 'approved';
+        $booking->save();
+
         return redirect()->route('admin.bookings')
-            ->with('error', 'Booking ini sudah diproses sebelumnya.');
+            ->with('success', 'Booking berhasil disetujui.');
     }
 
-    $booking->status = 'approved';
-    $booking->save();
+    /**
+     * Menolak pengajuan booking.
+     */
+    public function rejectBooking(Booking $booking): RedirectResponse
+    {
+        if ($booking->status !== 'pending') {
+            return redirect()->route('admin.bookings')
+                ->with('error', 'Booking ini sudah diproses sebelumnya.');
+        }
 
-    return redirect()->route('admin.bookings')
-        ->with('success', 'Booking berhasil disetujui.');
-}
+        $booking->status = 'rejected';
+        $booking->save();
 
-/**
- * Menolak pengajuan booking.
- */
-public function rejectBooking(Booking $booking): RedirectResponse
-{
-    if ($booking->status !== 'pending') {
         return redirect()->route('admin.bookings')
-            ->with('error', 'Booking ini sudah diproses sebelumnya.');
+            ->with('success', 'Booking berhasil ditolak.');
     }
 
-    $booking->status = 'rejected';
-    $booking->save();
+    /**
+     * Menampilkan daftar pembayaran karyawan.
+     */
+    public function payments(): View
+    {
+        $payments = Payment::with([
+            'booking.user',
+            'booking.room'
+        ])->latest()->get();
 
-    return redirect()->route('admin.bookings')
-        ->with('success', 'Booking berhasil ditolak.');
-}
+        return view('admin.payments', compact('payments'));
+    }
+
+    /**
+     * Menyetujui pembayaran karyawan.
+     */
+    public function approvePayment(Payment $payment): RedirectResponse
+    {
+        if ($payment->status !== 'pending') {
+            return redirect()->route('admin.payments')
+                ->with('error', 'Pembayaran ini sudah diproses sebelumnya.');
+        }
+
+        $payment->status = 'approved';
+        $payment->save();
+
+        return redirect()->route('admin.payments')
+            ->with('success', 'Pembayaran berhasil disetujui.');
+    }
+
+    /**
+     * Menolak pembayaran karyawan.
+     */
+    public function rejectPayment(Payment $payment): RedirectResponse
+    {
+        if ($payment->status !== 'pending') {
+            return redirect()->route('admin.payments')
+                ->with('error', 'Pembayaran ini sudah diproses sebelumnya.');
+        }
+
+        $payment->status = 'rejected';
+        $payment->save();
+
+        return redirect()->route('admin.payments')
+            ->with('success', 'Pembayaran berhasil ditolak.');
+    }
 }

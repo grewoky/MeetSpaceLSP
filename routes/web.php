@@ -7,6 +7,7 @@ use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\RoomController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\AnnouncementController;
 
 // Halaman utama MeetSpace
 Route::get('/', function () {
@@ -47,6 +48,18 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
 
     Route::patch('/registrations/{user}/reject', [AdminController::class, 'rejectRegistration'])->name('registrations.reject');
 
+
+    // Verifikasi pembayaran
+    Route::get('/payments', [AdminController::class, 'payments'])
+        ->name('payments');
+
+    Route::patch('/payments/{payment}/approve', [AdminController::class, 'approvePayment'])
+        ->name('payments.approve');
+
+    Route::patch('/payments/{payment}/reject', [AdminController::class, 'rejectPayment'])
+        ->name('payments.reject');
+
+
     // Manajemen Booking
     Route::get('/bookings', [AdminController::class, 'bookings'])
         ->name('bookings');
@@ -59,8 +72,12 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
 
     // Manajemen Ruangan
     Route::resource('rooms', RoomController::class)->except([
-        'show'
+        'show'    
     ]);
+
+    // Manajemen Pengumuman
+    Route::resource('announcements', AnnouncementController::class)
+    ->except(['show']);
 });
 
 
@@ -86,5 +103,11 @@ Route::middleware(['auth', 'employee'])->prefix('employee')->name('employee.')->
 
     Route::post('/bookings/{booking}/payment', [PaymentController::class, 'store'])
         ->name('payments.store');
+
+    Route::get('/payments', [PaymentController::class, 'index'])->name('payments.index');
+
+        // Melihat Pengumuman
+    Route::get('/announcements', [AnnouncementController::class, 'employeeIndex'])
+    ->name('announcements.index');
 });
 
