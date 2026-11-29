@@ -46,8 +46,8 @@ it('stores new payment proofs on a private disk', function () {
 
     $payment = Payment::where('booking_id', $booking->id)->firstOrFail();
 
-    Storage::disk('local')->assertExists($payment->payment_proof);
-    Storage::disk('public')->assertMissing($payment->payment_proof);
+    expect(Storage::disk('local')->exists($payment->payment_proof))->toBeTrue();
+    expect(Storage::disk('public')->exists($payment->payment_proof))->toBeFalse();
 });
 
 it('serves a payment proof only through the protected admin route', function () {
