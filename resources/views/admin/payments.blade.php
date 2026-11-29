@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Verifikasi Pembayaran - MeetSpace</title>
 
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @vite(['resources/css/app.css', 'resources/css/admin-dashboard.css', 'resources/js/app.js'])
 </head>
-<body class="bg-light ms-app-page">
-    @include('partials.admin-topbar')
+<body class="admin-dashboard">
+    <x-admin-layout>
 
     <main class="container py-5 ms-page-content">
 
@@ -43,10 +43,10 @@
                     <table class="table table-hover align-middle">
                         <thead class="table-primary">
                             <tr>
-                                <th>No.</th>
+                                <th>Nomor</th>
                                 <th>Karyawan</th>
                                 <th>Ruangan</th>
-                                <th>Tanggal Booking</th>
+                                <th>Tanggal Pemesanan</th>
                                 <th>Jumlah</th>
                                 <th>Bukti Pembayaran</th>
                                 <th>Status</th>
@@ -77,7 +77,7 @@
 
                                     <td>
                                         @if($payment->payment_proof)
-                                            <a href="{{ asset('storage/' . $payment->payment_proof) }}"
+                                            <a href="{{ route('admin.payments.proof', $payment) }}"
                                                target="_blank"
                                                class="btn btn-sm btn-outline-primary">
                                                 Lihat Bukti
@@ -89,14 +89,14 @@
 
                                     <td>
                                         @if($payment->status === 'pending')
-                                            <span class="badge bg-warning text-dark">Menunggu</span>
+                                            <span class="badge bg-warning text-dark">Menunggu Persetujuan</span>
                                         @elseif($payment->status === 'approved')
                                             <span class="badge bg-success">Disetujui</span>
                                         @elseif($payment->status === 'rejected')
                                             <span class="badge bg-danger">Ditolak</span>
                                         @else
                                             <span class="badge bg-secondary">
-                                                {{ ucfirst($payment->status) }}
+                                                Status tidak diketahui
                                             </span>
                                         @endif
                                     </td>
@@ -148,6 +148,7 @@
         </div>
 
     </main>
+    </x-admin-layout>
 
 </body>
 </html>

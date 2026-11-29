@@ -7,8 +7,8 @@
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-light ms-app-page">
-    @include('partials.employee-topbar')
+<body class="employee-dashboard">
+    <x-employee-layout>
 
     <main class="container py-5 ms-page-content">
 
@@ -46,7 +46,7 @@
 
                             <small class="text-secondary">
                                 Tanggal:
-                                {{ \Carbon\Carbon::parse($booking->booking_date)->format('d M Y') }}
+                                {{ \Carbon\Carbon::parse($booking->booking_date)->locale('id')->translatedFormat('d M Y') }}
                             </small>
                         </div>
 
@@ -54,12 +54,12 @@
                             @if ($booking->payment->status === 'approved')
                                 <span class="badge bg-success">Pembayaran Disetujui</span>
                             @elseif ($booking->payment->status === 'pending')
-                                <span class="badge bg-warning text-dark">Menunggu Verifikasi</span>
+                                <span class="badge bg-warning text-dark">Menunggu Persetujuan</span>
                             @else
                                 <span class="badge bg-danger">Pembayaran Ditolak</span>
                             @endif
                         @else
-                            <span class="badge bg-secondary">Belum Membayar</span>
+                            <span class="badge bg-secondary">Belum Dibayar</span>
                         @endif
                     </div>
 
@@ -67,7 +67,7 @@
 
                     <div class="row">
                         <div class="col-md-6 mb-3">
-                            <small class="text-secondary">Waktu Booking</small>
+                            <small class="text-secondary">Waktu Pemesanan</small>
                             <p class="fw-semibold mb-0">
                                 {{ \Carbon\Carbon::parse($booking->start_time)->format('H:i') }}
                                 -
@@ -88,11 +88,11 @@
                             @if (!$booking->payment || $booking->payment->status === 'rejected')
                                 <a href="{{ route('employee.payments.create', $booking->id) }}"
                                    class="btn btn-primary btn-sm">
-                                    {{ $booking->payment ? 'Kirim Ulang Pembayaran' : 'Bayar Sekarang' }}
+                                    {{ $booking->payment ? 'Kirim Ulang Pembayaran' : 'Lakukan Pembayaran' }}
                                 </a>
                             @elseif ($booking->payment->status === 'pending')
                                 <span class="text-warning small fw-semibold">
-                                    Menunggu pemeriksaan Admin
+                                    Menunggu verifikasi Admin
                                 </span>
                             @else
                                 <span class="text-success small fw-semibold">
@@ -101,7 +101,7 @@
                             @endif
                         @else
                             <span class="text-secondary small">
-                                Pembayaran tersedia setelah booking disetujui.
+                                Pembayaran tersedia setelah pemesanan disetujui.
                             </span>
                         @endif
                     </div>
@@ -127,6 +127,6 @@
         @endforelse
 
     </main>
-
+    </x-employee-layout>
 </body>
 </html>

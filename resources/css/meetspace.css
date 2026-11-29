@@ -38,38 +38,26 @@ body.ms-auth-page {
     letter-spacing: -0.035em;
 }
 
-.ms-brand-logo {
-    display: block;
-    width: 164px;
-    height: 52px;
-    object-fit: cover;
-    object-position: center;
-}
-
-.ms-brand-logo-dark {
-    padding: 3px 7px;
-    border-radius: 9px;
-    background: #fff;
-}
-
-.ms-dashboard-brand-mark {
+.ms-logo-frame {
     position: relative;
     display: block;
-    width: 190px;
-    height: 56px;
-    flex: 0 0 56px;
+    width: 136px;
+    height: 32px;
+    flex: 0 0 auto;
+    overflow: hidden;
     border-radius: 9px;
     background: #fff;
 }
 
-.ms-dashboard-brand-mark img {
+.ms-logo-frame img {
     position: absolute;
-    top: -20px;
+    top: 50%;
     left: 0;
     display: block;
     width: 100%;
     height: auto;
     max-width: none;
+    transform: translateY(-50%);
     object-fit: contain;
     object-position: center;
     pointer-events: none;
@@ -541,21 +529,7 @@ textarea.form-control {
 
 .ms-auth-logo-link {
     display: inline-flex;
-    width: 190px;
-    height: 62px;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    border-radius: 11px;
-    background: #fff;
-}
-
-.ms-auth-logo {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
+    border-radius: 9px;
 }
 
 .ms-auth-card {
@@ -1390,16 +1364,6 @@ textarea.form-control {
         border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
 
-    .ms-dashboard-brand-mark {
-        width: 150px;
-        height: 48px;
-        flex-basis: 150px;
-    }
-
-    .ms-dashboard-brand-mark img {
-        top: -14px;
-    }
-
     .employee-brand-desktop {
         display: none;
     }
@@ -1562,11 +1526,6 @@ textarea.form-control {
 
     .ms-auth-panel.is-active {
         transform: translateY(0);
-    }
-
-    .ms-auth-logo-link {
-        width: 160px;
-        height: 52px;
     }
 
     .ms-public-preview {

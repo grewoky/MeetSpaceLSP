@@ -5,10 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tambah Ruangan - MeetSpace</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @vite(['resources/css/app.css', 'resources/css/admin-dashboard.css', 'resources/js/app.js'])
 </head>
-<body class="bg-light ms-app-page">
-    @include('partials.admin-topbar')
+<body class="admin-dashboard">
+    <x-admin-layout>
 
     <main class="container py-5 ms-page-content">
 
@@ -29,7 +29,7 @@
                         <label class="form-label fw-semibold">Nama Ruangan</label>
                         <input type="text" name="name" class="form-control"
                                value="{{ old('name') }}"
-                               placeholder="Contoh: Meeting Room A" required>
+                               placeholder="Contoh: Ruang Meeting A" required>
                         @error('name')
                             <div class="text-danger small">{{ $message }}</div>
                         @enderror
@@ -81,7 +81,7 @@
                                 Tersedia
                             </option>
                             <option value="maintenance" {{ old('status') === 'maintenance' ? 'selected' : '' }}>
-                                Maintenance
+                                Dalam Perbaikan
                             </option>
                         </select>
                         @error('status')
@@ -105,5 +105,7 @@
         </div>
 
     </main>
+    </x-admin-layout>
+
 </body>
 </html>

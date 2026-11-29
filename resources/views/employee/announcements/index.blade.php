@@ -7,15 +7,15 @@
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-light ms-app-page">
-    @include('partials.employee-topbar')
+<body class="employee-dashboard">
+    <x-employee-layout>
 
     <main class="container py-5 ms-page-content">
 
         <div class="ms-page-header">
             <div>
                 <h3 class="ms-page-title">Pengumuman</h3>
-                <p class="ms-page-description">Informasi terbaru dari administrator MeetSpace.</p>
+                <p class="ms-page-description">Informasi terbaru dari Admin MeetSpace.</p>
             </div>
         </div>
 
@@ -44,7 +44,7 @@
 
                     <small class="text-muted">
                         Dipublikasikan pada
-                        {{ $announcement->created_at->format('d M Y, H:i') }}
+                        {{ $announcement->created_at->locale('id')->translatedFormat('d M Y, H:i') }}
                     </small>
 
                 </div>
@@ -64,6 +64,6 @@
         @endforelse
 
     </main>
-
+    </x-employee-layout>
 </body>
 </html>

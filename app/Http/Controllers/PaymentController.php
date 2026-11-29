@@ -4,9 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Models\Booking;
 use App\Models\Payment;
-use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 class PaymentController extends Controller
 {
@@ -21,17 +23,17 @@ class PaymentController extends Controller
         return view('employee.payments.index', compact('bookings'));
     }
 
-    // Menampilkan halaman pembayaran
+    // Menampilkan halaman pembayaran pemesanan
     public function create(Request $request, Booking $booking): View|RedirectResponse
     {
         if ($booking->user_id !== $request->user()->id) {
-            abort(403, 'Anda tidak memiliki akses ke booking ini.');
+            abort(403, 'Anda tidak memiliki akses ke pemesanan ini.');
         }
 
         if ($booking->status !== 'approved') {
             return redirect()
                 ->route('employee.bookings.index')
-                ->with('error', 'Pembayaran hanya tersedia untuk booking yang disetujui.');
+                ->with('error', 'Pembayaran hanya tersedia untuk pemesanan yang disetujui.');
         }
 
         $payment = $booking->payment;
@@ -39,7 +41,7 @@ class PaymentController extends Controller
         if ($payment && in_array($payment->status, ['pending', 'approved'])) {
             return redirect()
                 ->route('employee.bookings.index')
-                ->with('error', 'Pembayaran booking ini sudah dikirim atau disetujui.');
+                ->with('error', 'Pembayaran untuk pemesanan ini sudah dikirim atau disetujui.');
         }
 
         return view('employee.payments.create', compact('booking', 'payment'));
@@ -49,13 +51,13 @@ class PaymentController extends Controller
     public function store(Request $request, Booking $booking): RedirectResponse
     {
         if ($booking->user_id !== $request->user()->id) {
-            abort(403, 'Anda tidak memiliki akses ke booking ini.');
+            abort(403, 'Anda tidak memiliki akses ke pemesanan ini.');
         }
 
         if ($booking->status !== 'approved') {
             return redirect()
                 ->route('employee.bookings.index')
-                ->with('error', 'Booking belum disetujui.');
+                ->with('error', 'Pemesanan belum disetujui.');
         }
 
         $payment = $booking->payment;
@@ -70,7 +72,13 @@ class PaymentController extends Controller
             'payment_proof' => 'required|image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
 
-        $path = $request->file('payment_proof')->store('payments', 'public');
+        $path = $request->file('payment_proof')->store('payments', 'local');
+
+        if ($path === false) {
+            throw new \RuntimeException('Bukti pembayaran gagal disimpan.');
+        }
+
+        $previousPath = $payment?->payment_proof;
 
         Payment::updateOrCreate(
             ['booking_id' => $booking->id],
@@ -81,8 +89,44 @@ class PaymentController extends Controller
             ]
         );
 
+        if ($previousPath) {
+            Storage::disk('local')->delete($previousPath);
+            Storage::disk('public')->delete($previousPath);
+        }
+
         return redirect()
             ->route('employee.bookings.index')
-            ->with('success', 'Bukti pembayaran berhasil dikirim dan menunggu verifikasi Admin.');
+            ->with('success', 'Bukti pembayaran berhasil dikirim dan menunggu persetujuan Admin.');
+    }
+
+    /**
+     * Menampilkan bukti pembayaran hanya kepada Admin.
+     */
+    public function proof(Payment $payment): BinaryFileResponse
+    {
+        $path = $payment->payment_proof;
+
+        if (! is_string($path) || ! str_starts_with($path, 'payments/') || str_contains($path, '..')) {
+            abort(404);
+        }
+
+        $disk = Storage::disk('local');
+
+        if (! $disk->exists($path)) {
+            $disk = Storage::disk('public');
+        }
+
+        if (! $disk->exists($path)) {
+            abort(404);
+        }
+
+        $response = response()->file($disk->path($path), [
+            'X-Content-Type-Options' => 'nosniff',
+        ]);
+
+        $response->setPrivate();
+        $response->headers->addCacheControlDirective('no-store');
+
+        return $response;
     }
 }

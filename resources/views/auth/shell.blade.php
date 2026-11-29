@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#193b67">
-    <title>{{ request()->routeIs('register') ? 'Daftar Akun' : 'Login' }} - MeetSpace</title>
+    <title>{{ request()->routeIs('register') ? 'Daftar Akun' : 'Masuk' }} - MeetSpace</title>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -41,7 +41,7 @@
                                 @csrf
 
                                 <div class="mb-3">
-                                    <label for="login-email" class="form-label">Email</label>
+                                    <label for="login-email" class="form-label">Alamat Email</label>
                                     <input
                                         type="email"
                                         class="form-control"
@@ -56,16 +56,22 @@
                                 </div>
 
                                 <div class="mb-4">
-                                    <label for="login-password" class="form-label">Password</label>
+                                    <label for="login-password" class="form-label">Kata Sandi</label>
                                     <input
                                         type="password"
                                         class="form-control"
                                         id="login-password"
                                         name="password"
-                                        placeholder="Masukkan password"
+                                        placeholder="Masukkan kata sandi"
                                         autocomplete="current-password"
                                         required
                                     >
+                                </div>
+
+                                <div class="d-flex justify-content-end mb-4">
+                                    <a href="{{ route('password.request') }}" class="small fw-semibold text-decoration-none">
+                                        Lupa Password?
+                                    </a>
                                 </div>
 
                                 <button type="submit" class="btn btn-primary w-100 py-2">
@@ -76,6 +82,10 @@
                             <p class="text-secondary small text-center mt-4 mb-0">
                                 Belum memiliki akun?
                                 <a href="{{ route('register') }}" data-auth-switch="register" class="fw-semibold text-decoration-none">Daftar sekarang</a>
+                            </p>
+                            <p class="text-secondary small text-center mt-2 mb-0">
+                                Sudah mendaftar?
+                                <a href="{{ route('registration-status.show') }}" class="fw-semibold text-decoration-none">Periksa status pendaftaran</a>
                             </p>
                         </div>
                     </section>
@@ -119,7 +129,7 @@
                                 </div>
 
                                 <div class="mb-3">
-                                    <label for="register-email" class="form-label">Email</label>
+                                    <label for="register-email" class="form-label">Alamat Email</label>
                                     <input
                                         type="email"
                                         class="form-control @if ($isRegisterPage) @error('email') is-invalid @enderror @endif"
@@ -138,7 +148,7 @@
                                 </div>
 
                                 <div class="mb-3">
-                                    <label for="register-password" class="form-label">Password</label>
+                                    <label for="register-password" class="form-label">Kata Sandi</label>
                                     <input
                                         type="password"
                                         class="form-control @if ($isRegisterPage) @error('password') is-invalid @enderror @endif"
@@ -156,13 +166,13 @@
                                 </div>
 
                                 <div class="mb-4">
-                                    <label for="register-password-confirmation" class="form-label">Konfirmasi Password</label>
+                                    <label for="register-password-confirmation" class="form-label">Konfirmasi Kata Sandi</label>
                                     <input
                                         type="password"
                                         class="form-control"
                                         id="register-password-confirmation"
                                         name="password_confirmation"
-                                        placeholder="Masukkan ulang password"
+                                        placeholder="Masukkan ulang kata sandi"
                                         autocomplete="new-password"
                                         required
                                     >
@@ -176,6 +186,10 @@
                             <p class="text-secondary small text-center mt-4 mb-0">
                                 Sudah memiliki akun?
                                 <a href="{{ route('login') }}" data-auth-switch="login" class="fw-semibold text-decoration-none">Masuk</a>
+                            </p>
+                            <p class="text-secondary small text-center mt-2 mb-0">
+                                Sudah mendaftar?
+                                <a href="{{ route('registration-status.show') }}" class="fw-semibold text-decoration-none">Periksa status pendaftaran</a>
                             </p>
                         </div>
                     </section>
@@ -200,10 +214,10 @@
 
                 <div class="ms-auth-story-content">
                     <a class="ms-auth-logo-link" href="{{ route('home') }}" aria-label="MeetSpace - Kembali ke beranda">
-                        <img src="{{ asset('images/LogoMeetSpace.png') }}" class="ms-auth-logo" alt="MeetSpace">
+                        <x-meetspace-logo />
                     </a>
                     <h2>Ruang kerja untuk kolaborasi yang lebih baik.</h2>
-                    <p>Temukan ruang meeting, atur pemesanan, dan ikuti setiap pembaruan dalam satu workspace.</p>
+                    <p>Temukan ruang meeting, atur pemesanan, dan ikuti setiap pembaruan dalam satu ruang kerja.</p>
                 </div>
                 <span class="ms-auth-story-footer">Ruang meeting, lebih teratur.</span>
             </aside>

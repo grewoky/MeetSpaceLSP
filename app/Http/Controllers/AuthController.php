@@ -3,9 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\View\View;
 
 class AuthController extends Controller
 {
@@ -35,7 +37,7 @@ class AuthController extends Controller
         ]);
 
         return redirect()->route('login')
-            ->with('success', 'Pendaftaran berhasil. Silakan tunggu verifikasi Admin.');
+            ->with('success', 'Pendaftaran berhasil. Silakan menunggu persetujuan Admin.');
     }
 
     /**
@@ -44,6 +46,41 @@ class AuthController extends Controller
     public function showLogin()
     {
         return view('auth.login');
+    }
+
+    /**
+     * Menampilkan formulir pemeriksaan status pendaftaran.
+     */
+    public function showRegistrationStatus(): View
+    {
+        return view('auth.registration-status');
+    }
+
+    /**
+     * Memeriksa status pendaftaran menggunakan kredensial akun.
+     */
+    public function checkRegistrationStatus(Request $request): View|RedirectResponse
+    {
+        $validated = $request->validate([
+            'email' => 'required|email',
+            'password' => 'required|string',
+        ]);
+
+        $user = User::where('email', $validated['email'])->first();
+
+        if (
+            ! $user
+            || $user->role !== 'karyawan'
+            || ! Hash::check($validated['password'], $user->password)
+        ) {
+            return back()->withErrors([
+                'email' => 'Alamat email atau kata sandi yang Anda masukkan salah.',
+            ])->onlyInput('email');
+        }
+
+        return view('auth.registration-status', [
+            'registrationStatus' => $user->registration_status,
+        ]);
     }
 
     /**
@@ -67,7 +104,9 @@ class AuthController extends Controller
                 $request->session()->regenerateToken();
 
                 return back()->withErrors([
-                    'email' => 'Akun kamu belum disetujui atau telah ditolak oleh Admin.',
+                    'email' => $user->registration_status === 'rejected'
+                        ? 'Pendaftaran akun Anda ditolak. Silakan hubungi Admin untuk informasi lebih lanjut.'
+                        : 'Pendaftaran akun Anda masih menunggu persetujuan Admin.',
                 ])->onlyInput('email');
             }
 
@@ -79,7 +118,7 @@ class AuthController extends Controller
         }
 
         return back()->withErrors([
-            'email' => 'Email atau password yang kamu masukkan salah.',
+            'email' => 'Alamat email atau kata sandi yang Anda masukkan salah.',
         ])->onlyInput('email');
     }
 

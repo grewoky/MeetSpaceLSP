@@ -5,17 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Verifikasi Pendaftaran - MeetSpace</title>
 
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @vite(['resources/css/app.css', 'resources/css/admin-dashboard.css', 'resources/js/app.js'])
 </head>
-<body class="bg-light ms-app-page">
-    @include('partials.admin-topbar')
+<body class="admin-dashboard">
+    <x-admin-layout>
 
     <main class="container py-5 ms-page-content">
 
         <div class="mb-4">
             <a href="{{ route('admin.dashboard') }}"
                class="text-decoration-none">
-                &larr; Kembali ke Dashboard
+                &larr; Kembali ke Dasbor
             </a>
 
             <h3 class="ms-page-title mt-3">Verifikasi Pendaftaran</h3>
@@ -38,7 +38,7 @@
                     <table class="table table-hover align-middle">
                         <thead class="table-light">
                             <tr>
-                                <th>No.</th>
+                                <th>Nomor</th>
                                 <th>Nama Karyawan</th>
                                 <th>Email</th>
                                 <th>Tanggal Daftar</th>
@@ -65,7 +65,7 @@
                                     <td>
                                         @if ($registration->registration_status === 'pending')
                                             <span class="badge bg-warning text-dark">
-                                                Menunggu
+                                                Menunggu Persetujuan
                                             </span>
                                         @elseif ($registration->registration_status === 'approved')
                                             <span class="badge bg-success">
@@ -129,6 +129,7 @@
         </div>
 
     </main>
+    </x-admin-layout>
 
 </body>
 </html>

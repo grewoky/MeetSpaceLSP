@@ -1,31 +1,28 @@
-<nav class="navbar navbar-expand-lg navbar-dark bg-primary ms-app-navbar">
-    <div class="container-xl">
-        <a class="navbar-brand ms-brand" href="{{ route('admin.dashboard') }}">
-            <img src="{{ asset('images/LogoMeetSpace.png') }}" class="ms-brand-logo ms-brand-logo-dark" alt="MeetSpace">
-            <small>ADMIN</small>
-        </a>
+@php
+    $adminPageTitle = match (true) {
+        request()->routeIs('admin.dashboard') => 'Dasbor',
+        request()->routeIs('admin.rooms.create') => 'Tambah Ruangan',
+        request()->routeIs('admin.rooms.edit') => 'Ubah Ruangan',
+        request()->routeIs('admin.rooms.*') => 'Manajemen Ruangan',
+        request()->routeIs('admin.registrations*') => 'Verifikasi Pendaftaran',
+        request()->routeIs('admin.bookings*') => 'Manajemen Pemesanan',
+        request()->routeIs('admin.payments*') => 'Verifikasi Pembayaran',
+        request()->routeIs('admin.announcements.create') => 'Tambah Pengumuman',
+        request()->routeIs('admin.announcements.edit') => 'Ubah Pengumuman',
+        request()->routeIs('admin.announcements.*') => 'Pengumuman',
+        default => 'Ruang Kerja',
+    };
+@endphp
 
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#adminNavigation" aria-controls="adminNavigation" aria-expanded="false" aria-label="Buka navigasi">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse" id="adminNavigation">
-            <div class="navbar-nav ms-lg-4 me-auto">
-                <a class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}">Dashboard</a>
-                <a class="nav-link {{ request()->routeIs('admin.rooms.*') ? 'active' : '' }}" href="{{ route('admin.rooms.index') }}">Ruangan</a>
-                <a class="nav-link {{ request()->routeIs('admin.registrations*') ? 'active' : '' }}" href="{{ route('admin.registrations') }}">Pendaftaran</a>
-                <a class="nav-link {{ request()->routeIs('admin.bookings*') ? 'active' : '' }}" href="{{ route('admin.bookings') }}">Booking</a>
-                <a class="nav-link {{ request()->routeIs('admin.payments*') ? 'active' : '' }}" href="{{ route('admin.payments') }}">Pembayaran</a>
-                <a class="nav-link {{ request()->routeIs('admin.announcements.*') ? 'active' : '' }}" href="{{ route('admin.announcements.index') }}">Pengumuman</a>
-            </div>
-
-            <div class="ms-user-menu">
-                <span class="ms-user-name">{{ Auth::user()->name }}</span>
-                <form action="{{ route('logout') }}" method="POST">
-                    @csrf
-                    <button type="submit" class="btn btn-outline-light btn-sm">Keluar</button>
-                </form>
-            </div>
-        </div>
+<header class="admin-topbar">
+    <button class="admin-menu-toggle" type="button" data-bs-toggle="offcanvas" data-bs-target="#adminSidebar" aria-controls="adminSidebar" aria-label="Buka menu navigasi">
+        <svg><use href="#icon-menu"></use></svg>
+    </button>
+    <div class="admin-breadcrumb">
+        <span>Ruang Kerja</span><span class="admin-breadcrumb-divider">/</span><strong>{{ $adminPageTitle }}</strong>
     </div>
-</nav>
+    <div class="admin-topbar-user">
+        <span class="admin-topbar-greeting">Halo, {{ Auth::user()->name }}</span>
+        <span class="admin-avatar admin-avatar-small">{{ mb_substr(Auth::user()->name, 0, 1) }}</span>
+    </div>
+</header>

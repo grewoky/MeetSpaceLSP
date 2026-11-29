@@ -13,7 +13,7 @@
     <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom ms-public-navbar">
         <div class="container-xl">
             <a class="navbar-brand ms-brand text-dark" href="{{ route('home') }}" aria-label="MeetSpace - Beranda">
-                <img src="{{ asset('images/LogoMeetSpace.png') }}" class="ms-brand-logo" alt="MeetSpace">
+                <x-meetspace-logo />
             </a>
 
             <div class="ms-auto d-flex align-items-center gap-2">
@@ -42,21 +42,21 @@
                     <div class="col-lg-7 ms-public-hero-content">
                         <span class="ms-public-eyebrow">
                             <span aria-hidden="true">✦</span>
-                            WORKSPACE MEETING MANAGEMENT
+                            PENGELOLAAN RUANG MEETING
                         </span>
 
-                        <h1>A Better Space for <span>Better Meetings.</span></h1>
+                        <h1>Kelola Ruang Meeting dengan <span>Lebih Mudah.</span></h1>
 
                         <p class="ms-public-hero-copy">
-                            MeetSpace helps your team discover meeting rooms, request bookings, and keep every meeting organized in one place.
+                            MeetSpace membantu Anda menemukan ruang meeting, mengajukan pemesanan, dan mengatur kebutuhan pertemuan dalam satu platform.
                         </p>
 
                         <div class="ms-public-hero-actions">
                             <a href="{{ route('login') }}" class="btn btn-light">
-                                Explore Meeting Rooms
+                                Lihat Ruangan
                             </a>
                             <a href="{{ route('register') }}" class="btn btn-outline-light">
-                                Get Started
+                                Mulai Sekarang
                             </a>
                         </div>
                     </div>
@@ -87,7 +87,7 @@
                                 <span class="ms-public-room-icon" aria-hidden="true">✓</span>
                                 <span class="ms-public-room-copy">
                                     <strong>Pantau status pemesanan</strong>
-                                    <small>Periksa pembaruan booking dan pembayaran.</small>
+                                    <small>Periksa pembaruan pemesanan dan pembayaran.</small>
                                 </span>
                                 <span class="ms-public-room-time">03</span>
                             </div>
@@ -119,7 +119,7 @@
                         <article class="ms-feature-card">
                             <span class="ms-feature-card-mark" aria-hidden="true">◷</span>
                             <h3>Kelola pemesanan</h3>
-                            <p>Ajukan jadwal meeting dan lihat perkembangan persetujuannya melalui riwayat pemesanan.</p>
+                            <p>Ajukan jadwal pertemuan dan lihat perkembangan persetujuannya melalui riwayat pemesanan.</p>
                         </article>
                     </div>
                     <div class="col-md-4">

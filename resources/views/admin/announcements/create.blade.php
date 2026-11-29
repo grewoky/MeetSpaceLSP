@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tambah Pengumuman - MeetSpace</title>
 
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @vite(['resources/css/app.css', 'resources/css/admin-dashboard.css', 'resources/js/app.js'])
 </head>
-<body class="bg-light ms-app-page">
-    @include('partials.admin-topbar')
+<body class="admin-dashboard">
+    <x-admin-layout>
 
     <main class="container py-5 ms-page-content">
 
@@ -97,6 +97,7 @@
         </div>
 
     </main>
+    </x-admin-layout>
 
 </body>
 </html>

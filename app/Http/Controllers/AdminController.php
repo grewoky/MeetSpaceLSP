@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\User;
 use App\Models\Booking;
 use App\Models\Payment;
+use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
@@ -53,6 +53,11 @@ class AdminController extends Controller
             abort(404);
         }
 
+        if ($user->registration_status !== 'pending') {
+            return redirect()->route('admin.registrations')
+                ->with('error', 'Pendaftaran ini sudah diproses sebelumnya.');
+        }
+
         $user->registration_status = 'approved';
         $user->save();
 
@@ -67,6 +72,11 @@ class AdminController extends Controller
     {
         if ($user->role !== 'karyawan') {
             abort(404);
+        }
+
+        if ($user->registration_status !== 'pending') {
+            return redirect()->route('admin.registrations')
+                ->with('error', 'Pendaftaran ini sudah diproses sebelumnya.');
         }
 
         $user->registration_status = 'rejected';
@@ -95,14 +105,14 @@ class AdminController extends Controller
     {
         if ($booking->status !== 'pending') {
             return redirect()->route('admin.bookings')
-                ->with('error', 'Booking ini sudah diproses sebelumnya.');
+                ->with('error', 'Pemesanan ini sudah diproses sebelumnya.');
         }
 
         $booking->status = 'approved';
         $booking->save();
 
         return redirect()->route('admin.bookings')
-            ->with('success', 'Booking berhasil disetujui.');
+            ->with('success', 'Pemesanan berhasil disetujui.');
     }
 
     /**
@@ -112,14 +122,14 @@ class AdminController extends Controller
     {
         if ($booking->status !== 'pending') {
             return redirect()->route('admin.bookings')
-                ->with('error', 'Booking ini sudah diproses sebelumnya.');
+                ->with('error', 'Pemesanan ini sudah diproses sebelumnya.');
         }
 
         $booking->status = 'rejected';
         $booking->save();
 
         return redirect()->route('admin.bookings')
-            ->with('success', 'Booking berhasil ditolak.');
+            ->with('success', 'Pemesanan berhasil ditolak.');
     }
 
     /**
@@ -129,7 +139,7 @@ class AdminController extends Controller
     {
         $payments = Payment::with([
             'booking.user',
-            'booking.room'
+            'booking.room',
         ])->latest()->get();
 
         return view('admin.payments', compact('payments'));

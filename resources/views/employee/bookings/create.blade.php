@@ -4,26 +4,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#193b67">
-    <title>Booking Ruangan - MeetSpace</title>
+    <title>Pemesanan Ruangan - MeetSpace</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-light ms-app-page">
-    @include('partials.employee-topbar')
+<body class="employee-dashboard">
+    <x-employee-layout>
 
     <main class="container py-5 ms-page-content">
         <div class="ms-page-header">
             <div>
-                <h1 class="ms-page-title">Booking Ruang Meeting</h1>
+                <h1 class="ms-page-title">Pemesanan Ruang Meeting</h1>
                 <p class="ms-page-description">Isi detail jadwal untuk mengajukan pemesanan ruangan.</p>
             </div>
             <a href="{{ route('employee.rooms') }}" class="btn btn-outline-primary">
-                Kembali ke Ruangan
+                Kembali ke Daftar Ruangan
             </a>
         </div>
 
         <div class="row justify-content-center">
             <div class="col-lg-9 col-xl-8">
-                <section class="card border-0 shadow-sm ms-form-card" aria-label="Formulir booking ruangan">
+                <section class="card border-0 shadow-sm ms-form-card" aria-label="Formulir pemesanan ruangan">
                     <div class="card-body p-4 p-md-5">
                         <form action="{{ route('employee.bookings.store') }}" method="POST">
                             @csrf
@@ -49,7 +49,7 @@
                             </div>
 
                             <div class="mb-4">
-                                <label for="booking_date" class="form-label">Tanggal Booking</label>
+                                <label for="booking_date" class="form-label">Tanggal Pemesanan</label>
                                 <input
                                     id="booking_date"
                                     type="date"
@@ -80,7 +80,7 @@
                                     @enderror
                                 </div>
                                 <div class="col-md-6">
-                                    <label for="booking_duration" class="form-label">Durasi Booking</label>
+                                    <label for="booking_duration" class="form-label">Durasi Pemesanan</label>
                                     <input
                                         id="booking_duration"
                                         type="text"
@@ -96,12 +96,12 @@
                             </div>
 
                             <div class="alert alert-info mb-4" role="status">
-                                Pengajuan booking akan menunggu verifikasi admin.
+                                Pengajuan pemesanan akan menunggu persetujuan Admin.
                             </div>
 
                             <div class="d-grid d-sm-flex gap-2">
                                 <button type="submit" class="btn btn-primary px-4">
-                                    Ajukan Booking
+                                    Ajukan Pemesanan
                                 </button>
                                 <a href="{{ route('employee.rooms') }}" class="btn btn-outline-secondary px-4">
                                     Batal
@@ -113,5 +113,6 @@
             </div>
         </div>
     </main>
+    </x-employee-layout>
 </body>
 </html>

@@ -6,18 +6,18 @@
     <title>Daftar Ruangan - MeetSpace</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-light ms-app-page">
-    @include('partials.employee-topbar')
+<body class="employee-dashboard">
+    <x-employee-layout>
 
     <main class="container py-5 ms-page-content">
 
         <div class="ms-page-header">
             <div>
-                <h2 class="ms-page-title">Daftar Ruangan Meeting</h2>
+                <h2 class="ms-page-title">Daftar Ruang Meeting</h2>
                 <p class="ms-page-description">Temukan ruang meeting yang sesuai dengan kebutuhan Anda.</p>
             </div>
             <a href="{{ route('employee.bookings.create') }}" class="btn btn-primary">
-                Ajukan Booking
+                Ajukan Pemesanan
             </a>
         </div>
 
@@ -47,7 +47,7 @@
                                 @if ($room->status === 'available')
                                     <span class="badge bg-success">Tersedia</span>
                                 @else
-                                    <span class="badge bg-secondary">Maintenance</span>
+                                    <span class="badge bg-secondary">Dalam Perbaikan</span>
                                 @endif
                             </div>
 
@@ -82,7 +82,7 @@
                         <div class="card-body text-center py-5">
                             <h5 class="fw-bold">Belum Ada Ruangan</h5>
                             <p class="text-secondary mb-0">
-                                Saat ini belum ada ruangan meeting yang terdaftar.
+                                Saat ini belum ada ruang meeting yang terdaftar.
                             </p>
                         </div>
                     </div>
@@ -92,5 +92,6 @@
         </div>
 
     </main>
+    </x-employee-layout>
 </body>
 </html>

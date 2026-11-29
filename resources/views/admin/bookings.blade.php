@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Manajemen Booking - MeetSpace</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <title>Manajemen Pemesanan - MeetSpace</title>
+    @vite(['resources/css/app.css', 'resources/css/admin-dashboard.css', 'resources/js/app.js'])
 </head>
-<body class="bg-light ms-app-page">
-    @include('partials.admin-topbar')
+<body class="admin-dashboard">
+    <x-admin-layout>
 
     <main class="container py-5 ms-page-content">
 
         <div class="ms-page-header">
             <div>
-                <h2 class="ms-page-title">Manajemen Booking</h2>
+                <h2 class="ms-page-title">Manajemen Pemesanan</h2>
                 <p class="ms-page-description">
                 Kelola pengajuan pemesanan ruang rapat dari karyawan.
                 </p>
@@ -40,9 +40,9 @@
                 @if ($bookings->isEmpty())
                     <div class="ms-empty-state">
                         <div class="ms-empty-state-mark" aria-hidden="true">◷</div>
-                        <h5>Belum Ada Pengajuan Booking</h5>
+                        <h5>Belum Ada Pengajuan Pemesanan</h5>
                         <p class="text-secondary">
-                            Pengajuan booking dari karyawan akan muncul di sini.
+                            Pengajuan pemesanan dari karyawan akan muncul di sini.
                         </p>
                     </div>
                 @else
@@ -50,7 +50,7 @@
                         <table class="table table-hover align-middle">
                             <thead class="table-light">
                                 <tr>
-                                    <th>No.</th>
+                                    <th>Nomor</th>
                                     <th>Karyawan</th>
                                     <th>Ruangan</th>
                                     <th>Tanggal</th>
@@ -90,14 +90,14 @@
 
                                         <td>
                                             @if ($booking->status === 'pending')
-                                                <span class="badge bg-warning text-dark">Menunggu</span>
+                                                <span class="badge bg-warning text-dark">Menunggu Persetujuan</span>
                                             @elseif ($booking->status === 'approved')
                                                 <span class="badge bg-success">Disetujui</span>
                                             @elseif ($booking->status === 'rejected')
                                                 <span class="badge bg-danger">Ditolak</span>
                                             @else
                                                 <span class="badge bg-secondary">
-                                                    {{ ucfirst($booking->status) }}
+                                                    Status tidak diketahui
                                                 </span>
                                             @endif
                                         </td>
@@ -111,7 +111,7 @@
 
                                                         <button type="submit"
                                                             class="btn btn-success btn-sm"
-                                                            onclick="return confirm('Setujui booking ini?')">
+                                                            onclick="return confirm('Setujui pemesanan ini?')">
                                                             Setujui
                                                         </button>
                                                     </form>
@@ -122,7 +122,7 @@
 
                                                         <button type="submit"
                                                             class="btn btn-danger btn-sm"
-                                                            onclick="return confirm('Tolak booking ini?')">
+                                                            onclick="return confirm('Tolak pemesanan ini?')">
                                                             Tolak
                                                         </button>
                                                     </form>
@@ -143,11 +143,12 @@
 
         <div class="mt-4">
             <a href="{{ route('admin.dashboard') }}" class="btn btn-outline-secondary">
-                Kembali ke Dashboard
+                Kembali ke Dasbor
             </a>
         </div>
 
     </main>
+    </x-admin-layout>
 
 </body>
 </html>

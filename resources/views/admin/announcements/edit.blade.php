@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit Pengumuman - MeetSpace</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <title>Ubah Pengumuman - MeetSpace</title>
+    @vite(['resources/css/app.css', 'resources/css/admin-dashboard.css', 'resources/js/app.js'])
 </head>
-<body class="bg-light ms-app-page">
-@include('partials.admin-topbar')
+<body class="admin-dashboard">
+<x-admin-layout>
 
 <main class="container py-5 ms-page-content">
     <div class="row justify-content-center">
@@ -15,7 +15,7 @@
 
             <div class="card shadow-sm border-0 ms-form-card">
                 <div class="card-header bg-primary text-white py-3">
-                    <h2 class="h5 mb-0">Edit Pengumuman</h2>
+                    <h2 class="h5 mb-0">Ubah Pengumuman</h2>
                 </div>
 
                 <div class="card-body p-4">
@@ -107,6 +107,7 @@
         </div>
     </div>
 </main>
+</x-admin-layout>
 
 </body>
 </html>

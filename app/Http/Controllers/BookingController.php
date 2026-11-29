@@ -5,14 +5,14 @@ namespace App\Http\Controllers;
 use App\Models\Booking;
 use App\Models\Room;
 use Carbon\Carbon;
-use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 class BookingController extends Controller
 {
-    // Menampilkan formulir booking ruangan
+    // Menampilkan formulir pemesanan ruangan
     public function create()
     {
         $rooms = Room::where('status', 'available')
@@ -22,18 +22,17 @@ class BookingController extends Controller
         return view('employee.bookings.create', compact('rooms'));
     }
 
-    
-    // Menampilkan riwayat booking milik karyawan yang sedang login
-        public function index(Request $request)
-        {
-            $bookings = Booking::with('room')
-                ->where('user_id', $request->user()->id)
-                ->latest()
-                ->get();
+    // Menampilkan riwayat pemesanan milik karyawan yang sedang login
+    public function index(Request $request)
+    {
+        $bookings = Booking::with('room')
+            ->where('user_id', $request->user()->id)
+            ->latest()
+            ->get();
 
-            return view('employee.bookings.index', compact('bookings'));
-        }
-    
+        return view('employee.bookings.index', compact('bookings'));
+    }
+
     // Menyimpan pengajuan booking
     public function store(Request $request): RedirectResponse
     {
@@ -45,17 +44,25 @@ class BookingController extends Controller
         ], [
             'room_id.required' => 'Silakan pilih ruangan.',
             'room_id.exists' => 'Ruangan yang dipilih tidak ditemukan.',
-            'booking_date.after_or_equal' => 'Tanggal booking tidak boleh di masa lalu.',
+            'booking_date.after_or_equal' => 'Tanggal pemesanan tidak boleh di masa lalu.',
         ]);
 
-        // Menghitung jam selesai otomatis, yaitu 2 jam setelah jam mulai
+        $bookingDateTime = Carbon::parse($validated['booking_date'].' '.$validated['start_time']);
+
+        if ($bookingDateTime->lessThanOrEqualTo(now())) {
+            throw ValidationException::withMessages([
+                'start_time' => 'Jam mulai pemesanan harus lebih dari waktu saat ini.',
+            ]);
+        }
+
+        // Menghitung jam selesai secara otomatis, yaitu 2 jam setelah jam mulai
         $startTime = Carbon::createFromFormat('H:i', $validated['start_time']);
         $endTime = $startTime->copy()->addHours(2);
 
-        // Memastikan booking selesai pada hari yang sama
+        // Memastikan pemesanan selesai pada hari yang sama
         if ($endTime->toDateString() !== $startTime->toDateString()) {
             throw ValidationException::withMessages([
-                'start_time' => 'Jam mulai harus memungkinkan booking selesai dalam hari yang sama.',
+                'start_time' => 'Jam mulai harus memungkinkan pemesanan selesai pada hari yang sama.',
             ]);
         }
 
@@ -102,6 +109,6 @@ class BookingController extends Controller
 
         return redirect()
             ->route('employee.dashboard')
-            ->with('success', 'Pengajuan booking berhasil dikirim dan menunggu verifikasi Admin.');
+            ->with('success', 'Pengajuan pemesanan berhasil dikirim dan menunggu persetujuan Admin.');
     }
 }

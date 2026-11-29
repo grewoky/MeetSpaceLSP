@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit Ruangan - MeetSpace</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <title>Ubah Ruangan - MeetSpace</title>
+    @vite(['resources/css/app.css', 'resources/css/admin-dashboard.css', 'resources/js/app.js'])
 </head>
-<body class="bg-light ms-app-page">
-    @include('partials.admin-topbar')
+<body class="admin-dashboard">
+    <x-admin-layout>
 
     <main class="container py-5 ms-page-content">
 
         <div class="ms-page-header">
             <div>
-                <h2 class="ms-page-title">Edit Ruangan</h2>
+                <h2 class="ms-page-title">Ubah Ruangan</h2>
                 <p class="ms-page-description">Perbarui informasi ruang meeting.</p>
             </div>
         </div>
@@ -93,7 +93,7 @@
                             </option>
                             <option value="maintenance"
                                 {{ old('status', $room->status) === 'maintenance' ? 'selected' : '' }}>
-                                Maintenance
+                                Dalam Perbaikan
                             </option>
                         </select>
                         @error('status')
@@ -118,5 +118,7 @@
         </div>
 
     </main>
+    </x-admin-layout>
+
 </body>
 </html>

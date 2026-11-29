@@ -5,10 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manajemen Ruangan - MeetSpace</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @vite(['resources/css/app.css', 'resources/css/admin-dashboard.css', 'resources/js/app.js'])
 </head>
-<body class="bg-light ms-app-page">
-    @include('partials.admin-topbar')
+<body class="admin-dashboard">
+    <x-admin-layout>
 
     <main class="container py-5 ms-page-content">
 
@@ -39,7 +39,7 @@
                     <table class="table table-hover align-middle">
                         <thead class="table-light">
                             <tr>
-                                <th>No.</th>
+                                <th>Nomor</th>
                                 <th>Nama Ruangan</th>
                                 <th>Kapasitas</th>
                                 <th>Lokasi</th>
@@ -59,7 +59,7 @@
                                         @if ($room->status === 'available')
                                             <span class="badge bg-success">Tersedia</span>
                                         @else
-                                            <span class="badge bg-secondary">Maintenance</span>
+                                            <span class="badge bg-secondary">Dalam Perbaikan</span>
                                         @endif
                                     </td>
                                     
@@ -67,7 +67,7 @@
                                         <div class="d-flex gap-2">
                                             <a href="{{ route('admin.rooms.edit', $room->id) }}"
                                             class="btn btn-warning btn-sm">
-                                                Edit
+                                                Ubah
                                             </a>
 
                                             <form action="{{ route('admin.rooms.destroy', $room->id) }}"
@@ -99,6 +99,7 @@
             </div>
         </div>
     </main>
+    </x-admin-layout>
 
 </body>
 </html>

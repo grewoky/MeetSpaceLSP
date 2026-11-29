@@ -10,8 +10,8 @@ class EmployeeMiddleware
 {
     public function handle(Request $request, Closure $next): Response
     {
-        if (!$request->user() || $request->user()->role !== 'karyawan') {
-            abort(403, 'Akses ditolak. Halaman ini hanya dapat diakses oleh Karyawan.');
+        if (! $request->user() || $request->user()->role !== 'karyawan') {
+            abort(403, 'Anda tidak memiliki akses untuk halaman ini.');
         }
 
         return $next($request);

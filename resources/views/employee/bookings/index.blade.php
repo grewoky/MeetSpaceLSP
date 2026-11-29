@@ -6,17 +6,17 @@
     <title>Riwayat Pemesanan - MeetSpace</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-light ms-app-page">
-    @include('partials.employee-topbar')
+<body class="employee-dashboard">
+    <x-employee-layout>
 
     <main class="container py-5 ms-page-content">
 
         <div class="ms-page-header">
             <div>
                 <h2 class="ms-page-title">Riwayat Pemesanan Saya</h2>
-                <p class="ms-page-description">Pantau semua pengajuan booking ruang rapat dan status pembayaran kamu.</p>
+                <p class="ms-page-description">Pantau seluruh pengajuan pemesanan ruang meeting dan status pembayarannya.</p>
             </div>
-            <a href="{{ route('employee.bookings.create') }}" class="btn btn-primary">Booking Ruangan</a>
+            <a href="{{ route('employee.bookings.create') }}" class="btn btn-primary">Pesan Ruangan</a>
         </div>
 
         @if (session('success'))
@@ -39,7 +39,7 @@
                         <div class="ms-empty-state-mark" aria-hidden="true">◷</div>
                         <h5>Belum Ada Pemesanan</h5>
                         <p class="text-secondary">
-                            Kamu belum pernah mengajukan booking ruangan.
+                            Kamu belum pernah mengajukan pemesanan ruangan.
                         </p>
 
                         <a href="{{ route('employee.rooms') }}" class="btn btn-primary">
@@ -51,12 +51,12 @@
                         <table class="table table-hover align-middle">
                             <thead class="table-light">
                                 <tr>
-                                    <th>No.</th>
+                                    <th>Nomor</th>
                                     <th>Ruangan</th>
                                     <th>Tanggal</th>
                                     <th>Jam</th>
                                     <th>Durasi</th>
-                                    <th>Status Booking</th>
+                                    <th>Status Pemesanan</th>
                                     <th>Pembayaran</th>
                                     <th>Aksi</th>
                                 </tr>
@@ -86,18 +86,16 @@
                                             Jam
                                         </td>
 
-                                        <!-- Status Booking -->
+                                        <!-- Status Pemesanan -->
                                         <td>
                                             @if ($booking->status === 'pending')
-                                                <span class="badge bg-warning text-dark">Menunggu</span>
+                                                <span class="badge bg-warning text-dark">Menunggu Persetujuan</span>
                                             @elseif ($booking->status === 'approved')
                                                 <span class="badge bg-success">Disetujui</span>
                                             @elseif ($booking->status === 'rejected')
                                                 <span class="badge bg-danger">Ditolak</span>
                                             @else
-                                                <span class="badge bg-secondary">
-                                                    {{ ucfirst($booking->status) }}
-                                                </span>
+                                                <span class="badge bg-secondary">Status tidak diketahui</span>
                                             @endif
                                         </td>
 
@@ -106,16 +104,14 @@
                                             @if ($booking->payment)
                                                 @if ($booking->payment->status === 'pending')
                                                     <span class="badge bg-warning text-dark">
-                                                        Menunggu Verifikasi
+                                                        Menunggu Persetujuan
                                                     </span>
                                                 @elseif ($booking->payment->status === 'approved')
-                                                    <span class="badge bg-success">Lunas</span>
+                                                    <span class="badge bg-success">Disetujui</span>
                                                 @elseif ($booking->payment->status === 'rejected')
                                                     <span class="badge bg-danger">Ditolak</span>
                                                 @else
-                                                    <span class="badge bg-secondary">
-                                                        {{ ucfirst($booking->payment->status) }}
-                                                    </span>
+                                                    <span class="badge bg-secondary">Status tidak diketahui</span>
                                                 @endif
                                             @else
                                                 <span class="badge bg-secondary">Belum Bayar</span>
@@ -128,11 +124,11 @@
                                                 @if (!$booking->payment || $booking->payment->status === 'rejected')
                                                     <a href="{{ route('employee.payments.create', $booking->id) }}"
                                                        class="btn btn-primary btn-sm">
-                                                        Bayar Sekarang
+                                                        Lakukan Pembayaran
                                                     </a>
                                                 @elseif ($booking->payment->status === 'pending')
                                                     <span class="text-warning small fw-semibold">
-                                                        Menunggu Verifikasi
+                                                            Menunggu verifikasi Admin
                                                     </span>
                                                 @elseif ($booking->payment->status === 'approved')
                                                     <span class="text-success small fw-semibold">
@@ -155,6 +151,6 @@
         </div>
 
     </main>
-
+    </x-employee-layout>
 </body>
 </html>
