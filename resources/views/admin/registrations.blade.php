@@ -7,30 +7,10 @@
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-light">
+<body class="bg-light ms-app-page">
+    @include('partials.admin-topbar')
 
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
-        <div class="container">
-            <a class="navbar-brand fw-bold" href="{{ route('admin.dashboard') }}">
-                MeetSpace Admin
-            </a>
-
-            <div class="d-flex align-items-center gap-3">
-                <span class="text-white">
-                    {{ Auth::user()->name }}
-                </span>
-
-                <form action="{{ route('logout') }}" method="POST">
-                    @csrf
-                    <button type="submit" class="btn btn-outline-light btn-sm">
-                        Logout
-                    </button>
-                </form>
-            </div>
-        </div>
-    </nav>
-
-    <main class="container py-5">
+    <main class="container py-5 ms-page-content">
 
         <div class="mb-4">
             <a href="{{ route('admin.dashboard') }}"
@@ -38,8 +18,8 @@
                 &larr; Kembali ke Dashboard
             </a>
 
-            <h3 class="fw-bold mt-3">Verifikasi Pendaftaran</h3>
-            <p class="text-secondary">
+            <h3 class="ms-page-title mt-3">Verifikasi Pendaftaran</h3>
+            <p class="ms-page-description">
                 Kelola akun karyawan yang telah mendaftar di MeetSpace.
             </p>
         </div>

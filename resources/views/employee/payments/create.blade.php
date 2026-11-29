@@ -7,36 +7,16 @@
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-light">
+<body class="bg-light ms-app-page">
+    @include('partials.employee-topbar')
 
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
-        <div class="container">
-            <a class="navbar-brand fw-bold" href="{{ route('employee.dashboard') }}">
-                MeetSpace
-            </a>
+    <main class="container py-5 ms-page-content">
 
-            <div class="d-flex align-items-center gap-3">
-                <span class="text-white">
-                    {{ Auth::user()->name }}
-                </span>
-
-                <form action="{{ route('logout') }}" method="POST">
-                    @csrf
-                    <button type="submit" class="btn btn-outline-light btn-sm">
-                        Logout
-                    </button>
-                </form>
+        <div class="ms-page-header">
+            <div>
+                <h3 class="ms-page-title">Pembayaran Booking</h3>
+                <p class="ms-page-description">Silakan lakukan pembayaran dan unggah bukti pembayaran Anda.</p>
             </div>
-        </div>
-    </nav>
-
-    <main class="container py-5">
-
-        <div class="mb-4">
-            <h3 class="fw-bold">Pembayaran Booking</h3>
-            <p class="text-secondary">
-                Silakan lakukan pembayaran dan unggah bukti pembayaran Anda.
-            </p>
         </div>
 
         <div class="row g-4">
@@ -89,7 +69,7 @@
                             src="{{ asset('images/qris.png') }}"
                             alt="QRIS MeetSpace"
                             class="img-fluid rounded-3 mb-3"
-                            style="max-width: 300px;"
+                            class="img-fluid rounded-3 mb-3 ms-qris-image"
                         >
 
                         <div class="alert alert-info text-start">

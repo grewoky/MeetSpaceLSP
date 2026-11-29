@@ -3,126 +3,115 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#193b67">
     <title>Booking Ruangan - MeetSpace</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-light">
+<body class="bg-light ms-app-page">
+    @include('partials.employee-topbar')
 
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
-        <div class="container">
-            <a class="navbar-brand fw-bold" href="{{ route('employee.dashboard') }}">
-                MeetSpace
+    <main class="container py-5 ms-page-content">
+        <div class="ms-page-header">
+            <div>
+                <h1 class="ms-page-title">Booking Ruang Meeting</h1>
+                <p class="ms-page-description">Isi detail jadwal untuk mengajukan pemesanan ruangan.</p>
+            </div>
+            <a href="{{ route('employee.rooms') }}" class="btn btn-outline-primary">
+                Kembali ke Ruangan
             </a>
-
-            <a href="{{ route('employee.rooms') }}" class="btn btn-light btn-sm">
-                Kembali ke Daftar Ruangan
-            </a>
-        </div>
-    </nav>
-
-    <div class="container py-5">
-
-        <div class="mb-4">
-            <h2 class="fw-bold">Booking Ruang Meeting</h2>
-            <p class="text-secondary">
-                Isi formulir berikut untuk mengajukan pemesanan ruangan.
-            </p>
         </div>
 
         <div class="row justify-content-center">
-            <div class="col-lg-8">
-
-                <div class="card border-0 shadow-sm">
-                    <div class="card-body p-4">
-
-                        <form action="{{  route('employee.bookings.store') }}" method="POST">
+            <div class="col-lg-9 col-xl-8">
+                <section class="card border-0 shadow-sm ms-form-card" aria-label="Formulir booking ruangan">
+                    <div class="card-body p-4 p-md-5">
+                        <form action="{{ route('employee.bookings.store') }}" method="POST">
                             @csrf
 
-                            <div class="mb-3">
-                                <label class="form-label fw-semibold">
-                                    Pilih Ruangan
-                                </label>
-
-                                <select name="room_id" class="form-select" required>
-                                    <option value="">-- Pilih Ruangan --</option>
-
+                            <div class="mb-4">
+                                <label for="room_id" class="form-label">Pilih Ruangan</label>
+                                <select
+                                    id="room_id"
+                                    name="room_id"
+                                    class="form-select @error('room_id') is-invalid @enderror"
+                                    required
+                                >
+                                    <option value="">Pilih ruang meeting</option>
                                     @foreach ($rooms as $room)
-                                        <option value="{{ $room->id }}"
-                                            {{ old('room_id') == $room->id ? 'selected' : '' }}>
+                                        <option value="{{ $room->id }}" {{ old('room_id') == $room->id ? 'selected' : '' }}>
                                             {{ $room->name }} - {{ $room->capacity }} orang ({{ $room->location }})
                                         </option>
                                     @endforeach
                                 </select>
+                                @error('room_id')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
                             </div>
 
-                            <div class="mb-3">
-                                <label class="form-label fw-semibold">
-                                    Tanggal Booking
-                                </label>
-
-                                <input type="date"
-                                       name="booking_date"
-                                       class="form-control"
-                                       min="{{ date('Y-m-d') }}"
-                                       value="{{ old('booking_date') }}"
-                                       required>
+                            <div class="mb-4">
+                                <label for="booking_date" class="form-label">Tanggal Booking</label>
+                                <input
+                                    id="booking_date"
+                                    type="date"
+                                    name="booking_date"
+                                    class="form-control @error('booking_date') is-invalid @enderror"
+                                    min="{{ date('Y-m-d') }}"
+                                    value="{{ old('booking_date') }}"
+                                    required
+                                >
+                                @error('booking_date')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
                             </div>
 
-                            <div class="row">
-                    <div class="col-md-6 mb-3">
-                        <label class="form-label fw-semibold">
-                            Jam Mulai
-                        </label>
-
-                        <input type="time"
-                            name="start_time"
-                            class="form-control"
-                            value="{{ old('start_time') }}"
-                            required>
-                    </div>
-
-                    <div class="col-md-6 mb-3">
-                        <label class="form-label fw-semibold">
-                            Durasi Booking
-                        </label>
-
-                        <input type="text"
-                            class="form-control"
-                            value="2 Jam (Otomatis)"
-                            readonly>
-
-                        <small class="text-muted">
-                            Jam selesai dihitung otomatis oleh sistem.
-                        </small>
-                    </div>
-                </div>
-
-                            <div class="alert alert-info">
-                                <small>
-                                    Permintaan booking akan menunggu verifikasi Admin.
-                                </small>
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-6">
+                                    <label for="start_time" class="form-label">Jam Mulai</label>
+                                    <input
+                                        id="start_time"
+                                        type="time"
+                                        name="start_time"
+                                        class="form-control @error('start_time') is-invalid @enderror"
+                                        value="{{ old('start_time') }}"
+                                        required
+                                    >
+                                    @error('start_time')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="booking_duration" class="form-label">Durasi Booking</label>
+                                    <input
+                                        id="booking_duration"
+                                        type="text"
+                                        class="form-control"
+                                        value="2 jam"
+                                        aria-describedby="booking-duration-help"
+                                        readonly
+                                    >
+                                    <div id="booking-duration-help" class="form-text">
+                                        Jam selesai dihitung otomatis oleh sistem.
+                                    </div>
+                                </div>
                             </div>
 
-                            <div class="d-flex gap-2">
+                            <div class="alert alert-info mb-4" role="status">
+                                Pengajuan booking akan menunggu verifikasi admin.
+                            </div>
+
+                            <div class="d-grid d-sm-flex gap-2">
                                 <button type="submit" class="btn btn-primary px-4">
                                     Ajukan Booking
                                 </button>
-
-                                <a href="{{ route('employee.rooms') }}"
-                                   class="btn btn-outline-secondary px-4">
+                                <a href="{{ route('employee.rooms') }}" class="btn btn-outline-secondary px-4">
                                     Batal
                                 </a>
                             </div>
-
                         </form>
-
                     </div>
-                </div>
-
+                </section>
             </div>
         </div>
-
-    </div>
-
+    </main>
 </body>
 </html>

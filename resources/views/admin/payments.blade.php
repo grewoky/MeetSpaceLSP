@@ -7,36 +7,18 @@
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-light">
+<body class="bg-light ms-app-page">
+    @include('partials.admin-topbar')
 
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
-        <div class="container">
-            <a class="navbar-brand fw-bold" href="{{ route('admin.dashboard') }}">
-                MeetSpace Admin
-            </a>
+    <main class="container py-5 ms-page-content">
 
-            <div class="d-flex align-items-center gap-3">
-                <a href="{{ route('admin.dashboard') }}" class="btn btn-outline-light btn-sm">
-                    Dashboard
-                </a>
-
-                <form action="{{ route('logout') }}" method="POST">
-                    @csrf
-                    <button type="submit" class="btn btn-light btn-sm">
-                        Logout
-                    </button>
-                </form>
-            </div>
-        </div>
-    </nav>
-
-    <div class="container py-5">
-
-        <div class="mb-4">
-            <h2 class="fw-bold">Verifikasi Pembayaran</h2>
-            <p class="text-muted">
+        <div class="ms-page-header">
+            <div>
+                <h2 class="ms-page-title">Verifikasi Pembayaran</h2>
+                <p class="ms-page-description">
                 Periksa bukti pembayaran karyawan dan tentukan status pembayarannya.
-            </p>
+                </p>
+            </div>
         </div>
 
         {{-- Notifikasi --}}
@@ -165,13 +147,7 @@
             </div>
         </div>
 
-        <div class="mt-3">
-            <a href="{{ route('admin.dashboard') }}" class="btn btn-secondary">
-                Kembali ke Dashboard
-            </a>
-        </div>
-
-    </div>
+    </main>
 
 </body>
 </html>

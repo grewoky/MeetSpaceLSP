@@ -7,34 +7,21 @@
     <title>Manajemen Ruangan - MeetSpace</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-light">
+<body class="bg-light ms-app-page">
+    @include('partials.admin-topbar')
 
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
-        <div class="container">
-            <a class="navbar-brand fw-bold" href="{{ route('admin.dashboard') }}">
-                MeetSpace Admin
-            </a>
+    <main class="container py-5 ms-page-content">
 
-            <div class="ms-auto">
-                <a href="{{ route('admin.dashboard') }}" class="btn btn-light btn-sm">
-                    Kembali ke Dashboard
-                </a>
-            </div>
-        </div>
-    </nav>
-
-    <div class="container py-5">
-
-        <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="ms-page-header">
             <div>
-                <h2 class="fw-bold mb-1">Manajemen Ruangan</h2>
-                <p class="text-secondary mb-0">
+                <h2 class="ms-page-title">Manajemen Ruangan</h2>
+                <p class="ms-page-description">
                     Kelola data ruang meeting MeetSpace.
                 </p>
             </div>
 
             <a href="{{ route('admin.rooms.create') }}" class="btn btn-primary">
-                + Tambah Ruangan
+                Tambah Ruangan
             </a>
         </div>
 
@@ -111,8 +98,7 @@
 
             </div>
         </div>
-
-    </div>
+    </main>
 
 </body>
 </html>

@@ -6,45 +6,33 @@
     <title>Daftar Ruangan - MeetSpace</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-light">
+<body class="bg-light ms-app-page">
+    @include('partials.employee-topbar')
 
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
-        <div class="container">
-            <a class="navbar-brand fw-bold" href="{{ route('employee.dashboard') }}">
-                MeetSpace
-            </a>
+    <main class="container py-5 ms-page-content">
 
-            <div class="ms-auto">
-                <a href="{{ route('employee.dashboard') }}" class="btn btn-light btn-sm">
-                    Kembali ke Dashboard
-                </a>
+        <div class="ms-page-header">
+            <div>
+                <h2 class="ms-page-title">Daftar Ruangan Meeting</h2>
+                <p class="ms-page-description">Temukan ruang meeting yang sesuai dengan kebutuhan Anda.</p>
             </div>
-        </div>
-    </nav>
-
-    <div class="container py-5">
-
-        <div class="mb-4">
-            <h2 class="fw-bold">Daftar Ruangan Meeting</h2>
-            <p class="text-secondary">
-                Temukan ruang meeting yang sesuai dengan kebutuhan Anda.
-            </p>
+            <a href="{{ route('employee.bookings.create') }}" class="btn btn-primary">
+                Ajukan Booking
+            </a>
         </div>
 
         <div class="row g-4">
 
             @forelse ($rooms as $room)
                 <div class="col-md-6 col-lg-4">
-                    <div class="card border-0 shadow-sm h-100">
+                    <div class="card border-0 shadow-sm h-100 overflow-hidden">
 
                         @if ($room->image)
                             <img src="{{ asset('storage/' . $room->image) }}"
-                                 class="card-img-top"
-                                 alt="Foto {{ $room->name }}"
-                                 style="width: 100%; height: 210px; object-fit: contain; background-color: #f8f9fa;">
+                                 class="ms-room-image"
+                                 alt="Foto {{ $room->name }}">
                         @else
-                            <div class="bg-secondary-subtle d-flex align-items-center justify-content-center"
-                                 style="height: 210px;">
+                            <div class="ms-room-image-placeholder d-flex align-items-center justify-content-center">
                                 <span class="text-secondary">Foto belum tersedia</span>
                             </div>
                         @endif
@@ -77,6 +65,11 @@
                                     <strong>Lokasi:</strong>
                                     {{ $room->location }}
                                 </p>
+                                @if ($room->status === 'available')
+                                    <a href="{{ route('employee.bookings.create') }}" class="btn btn-outline-primary btn-sm mt-3">
+                                        Pesan Ruangan
+                                    </a>
+                                @endif
                             </div>
 
                         </div>
@@ -98,7 +91,6 @@
 
         </div>
 
-    </div>
-
+    </main>
 </body>
 </html>

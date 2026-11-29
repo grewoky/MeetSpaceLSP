@@ -6,15 +6,16 @@
     <title>Edit Pengumuman - MeetSpace</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-light">
+<body class="bg-light ms-app-page">
+@include('partials.admin-topbar')
 
-<div class="container py-5">
+<main class="container py-5 ms-page-content">
     <div class="row justify-content-center">
         <div class="col-md-8">
 
-            <div class="card shadow-sm border-0">
+            <div class="card shadow-sm border-0 ms-form-card">
                 <div class="card-header bg-primary text-white py-3">
-                    <h4 class="mb-0">Edit Pengumuman</h4>
+                    <h2 class="h5 mb-0">Edit Pengumuman</h2>
                 </div>
 
                 <div class="card-body p-4">
@@ -63,8 +64,7 @@
                                     <img
                                         src="{{ asset('storage/' . $announcement->image) }}"
                                         alt="Gambar Pengumuman"
-                                        class="img-thumbnail"
-                                        style="max-width: 250px;"
+                                        class="img-thumbnail ms-image-preview"
                                     >
                                 </div>
                             @else
@@ -106,7 +106,7 @@
 
         </div>
     </div>
-</div>
+</main>
 
 </body>
 </html>

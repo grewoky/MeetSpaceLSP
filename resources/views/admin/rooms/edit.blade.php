@@ -6,26 +6,19 @@
     <title>Edit Ruangan - MeetSpace</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-light">
+<body class="bg-light ms-app-page">
+    @include('partials.admin-topbar')
 
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
-        <div class="container">
-            <a class="navbar-brand fw-bold" href="{{ route('admin.dashboard') }}">
-                MeetSpace Admin
-            </a>
-        </div>
-    </nav>
+    <main class="container py-5 ms-page-content">
 
-    <div class="container py-5">
-
-        <div class="mb-4">
-            <h2 class="fw-bold">Edit Ruangan</h2>
-            <p class="text-secondary">
-                Perbarui informasi ruang meeting.
-            </p>
+        <div class="ms-page-header">
+            <div>
+                <h2 class="ms-page-title">Edit Ruangan</h2>
+                <p class="ms-page-description">Perbarui informasi ruang meeting.</p>
+            </div>
         </div>
 
-        <div class="card border-0 shadow-sm">
+        <div class="card border-0 shadow-sm ms-form-card">
             <div class="card-body p-4">
 
                 <form action="{{ route('admin.rooms.update', $room->id) }}"
@@ -77,7 +70,7 @@
                             <div class="mb-2">
                                 <img src="{{ asset('storage/' . $room->image) }}"
                                      alt="Foto {{ $room->name }}"
-                                     width="150" class="rounded">
+                                     width="150" class="ms-image-preview">
                             </div>
                         @endif
 
@@ -124,7 +117,6 @@
             </div>
         </div>
 
-    </div>
-
+    </main>
 </body>
 </html>

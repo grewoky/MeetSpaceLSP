@@ -6,27 +6,17 @@
     <title>Riwayat Pemesanan - MeetSpace</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-light">
+<body class="bg-light ms-app-page">
+    @include('partials.employee-topbar')
 
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
-        <div class="container">
-            <a class="navbar-brand fw-bold" href="{{ route('employee.dashboard') }}">
-                MeetSpace
-            </a>
+    <main class="container py-5 ms-page-content">
 
-            <a href="{{ route('employee.dashboard') }}" class="btn btn-light btn-sm">
-                Kembali ke Dashboard
-            </a>
-        </div>
-    </nav>
-
-    <main class="container py-5">
-
-        <div class="mb-4">
-            <h2 class="fw-bold">Riwayat Pemesanan Saya</h2>
-            <p class="text-secondary">
-                Pantau semua pengajuan booking ruang rapat dan status pembayaran kamu.
-            </p>
+        <div class="ms-page-header">
+            <div>
+                <h2 class="ms-page-title">Riwayat Pemesanan Saya</h2>
+                <p class="ms-page-description">Pantau semua pengajuan booking ruang rapat dan status pembayaran kamu.</p>
+            </div>
+            <a href="{{ route('employee.bookings.create') }}" class="btn btn-primary">Booking Ruangan</a>
         </div>
 
         @if (session('success'))
@@ -45,9 +35,9 @@
             <div class="card-body p-4">
 
                 @if ($bookings->isEmpty())
-                    <div class="text-center py-5">
-                        <div class="fs-1 mb-3">📅</div>
-                        <h5 class="fw-bold">Belum Ada Pemesanan</h5>
+                    <div class="ms-empty-state">
+                        <div class="ms-empty-state-mark" aria-hidden="true">◷</div>
+                        <h5>Belum Ada Pemesanan</h5>
                         <p class="text-secondary">
                             Kamu belum pernah mengajukan booking ruangan.
                         </p>

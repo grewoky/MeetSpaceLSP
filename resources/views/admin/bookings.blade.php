@@ -6,34 +6,18 @@
     <title>Manajemen Booking - MeetSpace</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-light">
+<body class="bg-light ms-app-page">
+    @include('partials.admin-topbar')
 
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
-        <div class="container">
-            <a class="navbar-brand fw-bold" href="{{ route('admin.dashboard') }}">
-                MeetSpace Admin
-            </a>
+    <main class="container py-5 ms-page-content">
 
-            <div class="d-flex align-items-center gap-3">
-                <span class="text-white">{{ Auth::user()->name }}</span>
-
-                <form action="{{ route('logout') }}" method="POST">
-                    @csrf
-                    <button type="submit" class="btn btn-outline-light btn-sm">
-                        Logout
-                    </button>
-                </form>
-            </div>
-        </div>
-    </nav>
-
-    <main class="container py-5">
-
-        <div class="mb-4">
-            <h2 class="fw-bold">Manajemen Booking</h2>
-            <p class="text-secondary">
+        <div class="ms-page-header">
+            <div>
+                <h2 class="ms-page-title">Manajemen Booking</h2>
+                <p class="ms-page-description">
                 Kelola pengajuan pemesanan ruang rapat dari karyawan.
-            </p>
+                </p>
+            </div>
         </div>
 
         @if (session('success'))
@@ -54,9 +38,9 @@
             <div class="card-body p-4">
 
                 @if ($bookings->isEmpty())
-                    <div class="text-center py-5">
-                        <div class="fs-1 mb-3">📅</div>
-                        <h5 class="fw-bold">Belum Ada Pengajuan Booking</h5>
+                    <div class="ms-empty-state">
+                        <div class="ms-empty-state-mark" aria-hidden="true">◷</div>
+                        <h5>Belum Ada Pengajuan Booking</h5>
                         <p class="text-secondary">
                             Pengajuan booking dari karyawan akan muncul di sini.
                         </p>

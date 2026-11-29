@@ -7,26 +7,19 @@
     <title>Tambah Ruangan - MeetSpace</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-light">
+<body class="bg-light ms-app-page">
+    @include('partials.admin-topbar')
 
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
-        <div class="container">
-            <a class="navbar-brand fw-bold" href="{{ route('admin.dashboard') }}">
-                MeetSpace Admin
-            </a>
-        </div>
-    </nav>
+    <main class="container py-5 ms-page-content">
 
-    <div class="container py-5">
-
-        <div class="mb-4">
-            <h2 class="fw-bold">Tambah Ruangan</h2>
-            <p class="text-secondary">
-                Masukkan informasi ruang meeting yang ingin ditambahkan.
-            </p>
+        <div class="ms-page-header">
+            <div>
+                <h2 class="ms-page-title">Tambah Ruangan</h2>
+                <p class="ms-page-description">Masukkan informasi ruang meeting yang ingin ditambahkan.</p>
+            </div>
         </div>
 
-        <div class="card border-0 shadow-sm">
+        <div class="card border-0 shadow-sm ms-form-card">
             <div class="card-body p-4">
 
                 <form action="{{ route('admin.rooms.store') }}" method="POST" enctype="multipart/form-data">
@@ -111,7 +104,6 @@
             </div>
         </div>
 
-    </div>
-
+    </main>
 </body>
 </html>

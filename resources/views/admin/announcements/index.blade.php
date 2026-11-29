@@ -7,41 +7,19 @@
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-light">
+<body class="bg-light ms-app-page">
+    @include('partials.admin-topbar')
 
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
-        <div class="container">
-            <a class="navbar-brand fw-bold" href="{{ route('admin.dashboard') }}">
-                MeetSpace Admin
-            </a>
+    <main class="container py-5 ms-page-content">
 
-            <div class="d-flex gap-2">
-                <a href="{{ route('admin.dashboard') }}" class="btn btn-outline-light btn-sm">
-                    Dashboard
-                </a>
-
-                <form action="{{ route('logout') }}" method="POST">
-                    @csrf
-                    <button type="submit" class="btn btn-light btn-sm">
-                        Logout
-                    </button>
-                </form>
-            </div>
-        </div>
-    </nav>
-
-    <main class="container py-5">
-
-        <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="ms-page-header">
             <div>
-                <h3 class="fw-bold">Kelola Pengumuman</h3>
-                <p class="text-secondary mb-0">
-                    Tambahkan dan kelola informasi untuk seluruh karyawan.
-                </p>
+                <h3 class="ms-page-title">Kelola Pengumuman</h3>
+                <p class="ms-page-description">Tambahkan dan kelola informasi untuk seluruh karyawan.</p>
             </div>
 
             <a href="{{ route('admin.announcements.create') }}" class="btn btn-primary">
-                + Tambah Pengumuman
+                Tambah Pengumuman
             </a>
         </div>
 
@@ -95,8 +73,7 @@
                                                  alt="Gambar Pengumuman"
                                                  width="80"
                                                  height="60"
-                                                 class="rounded"
-                                                 style="object-fit: cover;">
+                                                 class="rounded ms-announcement-thumbnail">
                                         @else
                                             <span class="text-muted">Tidak ada gambar</span>
                                         @endif
@@ -142,10 +119,6 @@
 
             </div>
         </div>
-
-        <a href="{{ route('admin.dashboard') }}" class="btn btn-secondary mt-3">
-            Kembali ke Dashboard
-        </a>
 
     </main>
 

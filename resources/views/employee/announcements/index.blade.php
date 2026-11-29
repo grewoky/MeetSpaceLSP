@@ -7,34 +7,16 @@
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-light">
+<body class="bg-light ms-app-page">
+    @include('partials.employee-topbar')
 
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
-        <div class="container">
-            <a class="navbar-brand fw-bold" href="{{ route('employee.dashboard') }}">
-                MeetSpace
-            </a>
+    <main class="container py-5 ms-page-content">
 
-            <div class="d-flex align-items-center gap-3">
-                <span class="text-white">
-                    {{ Auth::user()->name }}
-                </span>
-
-                <a href="{{ route('employee.dashboard') }}"
-                   class="btn btn-outline-light btn-sm">
-                    Dashboard
-                </a>
+        <div class="ms-page-header">
+            <div>
+                <h3 class="ms-page-title">Pengumuman</h3>
+                <p class="ms-page-description">Informasi terbaru dari administrator MeetSpace.</p>
             </div>
-        </div>
-    </nav>
-
-    <main class="container py-5">
-
-        <div class="mb-4">
-            <h3 class="fw-bold">Pengumuman</h3>
-            <p class="text-secondary">
-                Informasi terbaru dari administrator MeetSpace.
-            </p>
         </div>
 
         @forelse ($announcements as $announcement)
@@ -47,8 +29,7 @@
                             <img
                                 src="{{ asset('storage/' . $announcement->image) }}"
                                 alt="Gambar Pengumuman"
-                                class="img-fluid rounded-3"
-                                style="max-height: 300px; width: 100%; object-fit: contain;"
+                                class="img-fluid rounded-3 ms-announcement-image"
                             >
                         </div>
                     @endif
@@ -57,7 +38,7 @@
                         {{ $announcement->title }}
                     </h5>
 
-                    <p class="text-secondary mb-3" style="white-space: pre-line;">
+                    <p class="text-secondary mb-3 ms-announcement-content">
                         {{ $announcement->content }}
                     </p>
 
@@ -72,9 +53,9 @@
         @empty
 
             <div class="card border-0 shadow-sm rounded-4">
-                <div class="card-body p-5 text-center">
-                    <h5 class="fw-bold">Belum Ada Pengumuman</h5>
-                    <p class="text-secondary mb-0">
+                <div class="card-body ms-empty-state">
+                    <h5>Belum Ada Pengumuman</h5>
+                    <p class="mb-0">
                         Saat ini belum ada informasi atau pengumuman terbaru.
                     </p>
                 </div>

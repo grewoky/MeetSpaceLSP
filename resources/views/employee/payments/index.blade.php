@@ -7,28 +7,16 @@
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-light">
+<body class="bg-light ms-app-page">
+    @include('partials.employee-topbar')
 
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
-        <div class="container">
-            <a class="navbar-brand fw-bold" href="{{ route('employee.dashboard') }}">
-                MeetSpace
-            </a>
+    <main class="container py-5 ms-page-content">
 
-            <a href="{{ route('employee.dashboard') }}"
-               class="btn btn-outline-light btn-sm">
-                Dashboard
-            </a>
-        </div>
-    </nav>
-
-    <main class="container py-5">
-
-        <div class="mb-4">
-            <h3 class="fw-bold">Riwayat Pembayaran</h3>
-            <p class="text-secondary">
-                Lihat informasi dan status pembayaran pemesanan ruang rapat kamu.
-            </p>
+        <div class="ms-page-header">
+            <div>
+                <h3 class="ms-page-title">Riwayat Pembayaran</h3>
+                <p class="ms-page-description">Lihat informasi dan status pembayaran pemesanan ruang rapat kamu.</p>
+            </div>
         </div>
 
         @if (session('success'))
@@ -124,9 +112,9 @@
         @empty
 
             <div class="card border-0 shadow-sm rounded-4">
-                <div class="card-body text-center p-5">
-                    <h5 class="fw-bold">Belum Ada Riwayat Pembayaran</h5>
-                    <p class="text-secondary mb-3">
+            <div class="card-body ms-empty-state">
+                <h5>Belum Ada Riwayat Pembayaran</h5>
+                <p class="mb-3">
                         Kamu belum memiliki pemesanan ruang rapat.
                     </p>
 

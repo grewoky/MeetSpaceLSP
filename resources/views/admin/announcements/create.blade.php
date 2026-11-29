@@ -7,26 +7,19 @@
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-light">
+<body class="bg-light ms-app-page">
+    @include('partials.admin-topbar')
 
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
-        <div class="container">
-            <a class="navbar-brand fw-bold" href="{{ route('admin.dashboard') }}">
-                MeetSpace Admin
-            </a>
-        </div>
-    </nav>
+    <main class="container py-5 ms-page-content">
 
-    <main class="container py-5">
-
-        <div class="mb-4">
-            <h3 class="fw-bold">Tambah Pengumuman</h3>
-            <p class="text-secondary">
-                Buat informasi atau pengumuman baru untuk karyawan.
-            </p>
+        <div class="ms-page-header">
+            <div>
+                <h3 class="ms-page-title">Tambah Pengumuman</h3>
+                <p class="ms-page-description">Buat informasi atau pengumuman baru untuk karyawan.</p>
+            </div>
         </div>
 
-        <div class="card border-0 shadow-sm rounded-4">
+        <div class="card border-0 shadow-sm rounded-4 ms-form-card">
             <div class="card-body p-4">
 
                 <form action="{{ route('admin.announcements.store') }}"
