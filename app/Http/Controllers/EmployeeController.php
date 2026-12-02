@@ -2,18 +2,25 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Booking;
+use App\Models\Room;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
-use App\Models\Room;
 
 class EmployeeController extends Controller
 {
     /**
      * Menampilkan dashboard Karyawan.
      */
-    public function dashboard(): View
+    public function dashboard(Request $request): View
     {
-        return view('employee.dashboard');
+        $latestBookings = Booking::with(['room', 'payment'])
+            ->where('user_id', $request->user()->id)
+            ->latest()
+            ->limit(5)
+            ->get();
+
+        return view('employee.dashboard', compact('latestBookings'));
     }
 
     // Menampilkan daftar ruangan untuk karyawan

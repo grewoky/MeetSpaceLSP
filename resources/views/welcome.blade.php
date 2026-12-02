@@ -20,7 +20,7 @@
                 <a href="{{ route('login') }}" class="btn btn-outline-primary px-3 px-sm-4">
                     Masuk
                 </a>
-                <a href="{{ route('register') }}" class="btn btn-primary px-3 px-sm-4">
+                <a href="{{ route('register') }}" class="btn btn-primary ms-register-btn px-3 px-sm-4">
                     Daftar
                 </a>
             </div>

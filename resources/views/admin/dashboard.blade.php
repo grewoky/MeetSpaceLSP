@@ -147,6 +147,69 @@
                     </div>
                 </div>
 
+                <section class="admin-actions-section" aria-labelledby="admin-bookings-heading">
+                    <div class="admin-section-heading">
+                        <div>
+                            <h2 id="admin-bookings-heading">Booking terbaru</h2>
+                            <p>Nominal booking ditampilkan sesuai durasi dan nilai yang tersimpan.</p>
+                        </div>
+                        <a href="{{ route('admin.bookings') }}" class="btn btn-outline-primary btn-sm">
+                            Lihat semua
+                        </a>
+                    </div>
+
+                    @if ($latestBookings->isEmpty())
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-body text-secondary">
+                                Belum ada booking.
+                            </div>
+                        </div>
+                    @else
+                        <div class="card border-0 shadow-sm">
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Karyawan</th>
+                                            <th>Ruangan</th>
+                                            <th>Tanggal</th>
+                                            <th>Jam</th>
+                                            <th>Total Pembayaran</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach ($latestBookings as $booking)
+                                            <tr>
+                                                <td>{{ $booking->user->name ?? 'Pengguna tidak tersedia' }}</td>
+                                                <td>{{ $booking->room->name ?? 'Ruangan tidak tersedia' }}</td>
+                                                <td>{{ \Carbon\Carbon::parse($booking->booking_date)->format('d-m-Y') }}</td>
+                                                <td>
+                                                    {{ \Carbon\Carbon::parse($booking->start_time)->format('H:i') }}
+                                                    -
+                                                    {{ \Carbon\Carbon::parse($booking->end_time)->format('H:i') }}
+                                                </td>
+                                                <td>Rp{{ number_format((float) $booking->amountForDisplay(), 0, ',', '.') }}</td>
+                                                <td>
+                                                    @if ($booking->status === 'pending')
+                                                        Menunggu Persetujuan
+                                                    @elseif ($booking->status === 'approved')
+                                                        Disetujui
+                                                    @elseif ($booking->status === 'rejected')
+                                                        Ditolak
+                                                    @else
+                                                        Status tidak diketahui
+                                                    @endif
+                                                </td>
+                                            </tr>
+                                        @endforeach
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    @endif
+                </section>
+
                 <footer class="admin-footer">
                     <span>MeetSpace <span aria-hidden="true">&middot;</span> Pengelolaan ruang kerja</span>
                     <span>Dasbor Admin</span>

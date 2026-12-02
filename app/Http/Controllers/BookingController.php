@@ -9,23 +9,30 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
+use Illuminate\View\View;
 
 class BookingController extends Controller
 {
     // Menampilkan formulir pemesanan ruangan
-    public function create()
+    public function create(): View
     {
         $rooms = Room::where('status', 'available')
             ->orderBy('name')
             ->get();
 
-        return view('employee.bookings.create', compact('rooms'));
+        $nowWib = Carbon::now('Asia/Jakarta');
+
+        return view('employee.bookings.create', [
+            'rooms' => $rooms,
+            'todayWib' => $nowWib->toDateString(),
+            'currentTimeWib' => $nowWib->format('H:i'),
+        ]);
     }
 
     // Menampilkan riwayat pemesanan milik karyawan yang sedang login
-    public function index(Request $request)
+    public function index(Request $request): View
     {
-        $bookings = Booking::with('room')
+        $bookings = Booking::with(['room', 'payment'])
             ->where('user_id', $request->user()->id)
             ->latest()
             ->get();
@@ -36,42 +43,63 @@ class BookingController extends Controller
     // Menyimpan pengajuan booking
     public function store(Request $request): RedirectResponse
     {
-        // Memvalidasi data dari formulir
         $validated = $request->validate([
-            'room_id' => 'required|exists:rooms,id',
-            'booking_date' => 'required|date|after_or_equal:today',
-            'start_time' => 'required|date_format:H:i',
+            'room_id' => ['required', 'exists:rooms,id'],
+            'booking_date' => ['required', 'date_format:Y-m-d'],
+            'start_time' => ['required', 'date_format:H:i'],
+            'duration' => ['required', 'integer', 'min:1', 'max:14'],
         ], [
             'room_id.required' => 'Silakan pilih ruangan.',
             'room_id.exists' => 'Ruangan yang dipilih tidak ditemukan.',
-            'booking_date.after_or_equal' => 'Tanggal pemesanan tidak boleh di masa lalu.',
+            'booking_date.date_format' => 'Tanggal pemesanan tidak valid.',
+            'duration.required' => 'Silakan pilih durasi pemesanan.',
+            'duration.integer' => 'Durasi pemesanan harus berupa jam bulat.',
+            'duration.min' => 'Durasi pemesanan minimal 1 jam.',
         ]);
 
-        $bookingDateTime = Carbon::parse($validated['booking_date'].' '.$validated['start_time']);
+        $timezone = 'Asia/Jakarta';
+        $nowWib = Carbon::now($timezone);
+        $bookingDate = Carbon::createFromFormat('!Y-m-d', $validated['booking_date'], $timezone);
 
-        if ($bookingDateTime->lessThanOrEqualTo(now())) {
+        if ($bookingDate->lt($nowWib->copy()->startOfDay())) {
+            throw ValidationException::withMessages([
+                'booking_date' => 'Tanggal pemesanan tidak boleh di masa lalu.',
+            ]);
+        }
+
+        $startTime = Carbon::createFromFormat('!H:i', $validated['start_time'], $timezone);
+
+        if ($startTime->minute !== 0 || $startTime->hour < 8 || $startTime->hour > 21) {
+            throw ValidationException::withMessages([
+                'start_time' => 'Jam mulai harus berada di antara pukul 08.00 dan 21.00 dengan interval satu jam.',
+            ]);
+        }
+
+        $duration = (int) $validated['duration'];
+
+        if ($startTime->hour + $duration > 22) {
+            throw ValidationException::withMessages([
+                'duration' => 'Jam selesai pemesanan tidak boleh melewati pukul 22.00.',
+            ]);
+        }
+
+        $bookingStart = Carbon::createFromFormat(
+            '!Y-m-d H:i',
+            $validated['booking_date'].' '.$validated['start_time'],
+            $timezone,
+        );
+
+        if ($bookingStart->lessThanOrEqualTo($nowWib)) {
             throw ValidationException::withMessages([
                 'start_time' => 'Jam mulai pemesanan harus lebih dari waktu saat ini.',
             ]);
         }
 
-        // Menghitung jam selesai secara otomatis, yaitu 2 jam setelah jam mulai
-        $startTime = Carbon::createFromFormat('H:i', $validated['start_time']);
-        $endTime = $startTime->copy()->addHours(2);
+        $endTimeValue = $bookingStart->copy()->addHours($duration)->format('H:i:s');
+        $startTimeValue = $startTime->format('H:i:s');
+        $amount = $duration * Booking::RATE_PER_HOUR;
 
-        // Memastikan pemesanan selesai pada hari yang sama
-        if ($endTime->toDateString() !== $startTime->toDateString()) {
-            throw ValidationException::withMessages([
-                'start_time' => 'Jam mulai harus memungkinkan pemesanan selesai pada hari yang sama.',
-            ]);
-        }
-
-        $endTimeValue = $endTime->format('H:i:s');
-
-        // Memeriksa jadwal dan menyimpan booking dalam transaksi database
-        DB::transaction(function () use ($validated, $request, $startTime, $endTimeValue) {
-
-            // Mengunci data ruangan sementara agar tidak diproses bersamaan
+        DB::transaction(function () use ($validated, $request, $startTimeValue, $endTimeValue, $amount) {
             $room = Room::whereKey($validated['room_id'])
                 ->lockForUpdate()
                 ->firstOrFail();
@@ -82,12 +110,11 @@ class BookingController extends Controller
                 ]);
             }
 
-            // Memeriksa apakah jadwal bertabrakan
             $conflict = Booking::where('room_id', $room->id)
                 ->where('booking_date', $validated['booking_date'])
                 ->whereIn('status', ['pending', 'approved'])
                 ->where('start_time', '<', $endTimeValue)
-                ->where('end_time', '>', $startTime->format('H:i:s'))
+                ->where('end_time', '>', $startTimeValue)
                 ->exists();
 
             if ($conflict) {
@@ -96,13 +123,13 @@ class BookingController extends Controller
                 ]);
             }
 
-            // Menyimpan booking dengan status menunggu persetujuan
             Booking::create([
                 'user_id' => $request->user()->id,
                 'room_id' => $room->id,
                 'booking_date' => $validated['booking_date'],
-                'start_time' => $startTime->format('H:i:s'),
+                'start_time' => $startTimeValue,
                 'end_time' => $endTimeValue,
+                'amount' => $amount,
                 'status' => 'pending',
             ]);
         });

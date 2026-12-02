@@ -56,6 +56,7 @@
                                     <th>Tanggal</th>
                                     <th>Jam</th>
                                     <th>Durasi</th>
+                                    <th>Total Pembayaran</th>
                                     <th>Status Pemesanan</th>
                                     <th>Pembayaran</th>
                                     <th>Aksi</th>
@@ -82,8 +83,12 @@
                                         </td>
 
                                         <td>
-                                            {{ \Carbon\Carbon::parse($booking->start_time)->diffInMinutes(\Carbon\Carbon::parse($booking->end_time)) / 60 }}
+                                            {{ $booking->durationInHours() }}
                                             Jam
+                                        </td>
+
+                                        <td>
+                                            Rp{{ number_format((float) $booking->amountForDisplay(), 0, ',', '.') }}
                                         </td>
 
                                         <!-- Status Pemesanan -->

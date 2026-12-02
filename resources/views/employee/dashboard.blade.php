@@ -88,6 +88,67 @@
                     </div>
                 </section>
 
+                <section class="employee-actions-section" aria-labelledby="employee-bookings-heading">
+                    <div class="employee-section-heading">
+                        <div>
+                            <h2 id="employee-bookings-heading">Booking terbaru</h2>
+                            <p>Nominal mengikuti durasi booking dan tarif yang tersimpan.</p>
+                        </div>
+                        <a href="{{ route('employee.bookings.index') }}" class="btn btn-outline-primary btn-sm">
+                            Lihat riwayat
+                        </a>
+                    </div>
+
+                    @if ($latestBookings->isEmpty())
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-body text-secondary">
+                                Belum ada booking.
+                            </div>
+                        </div>
+                    @else
+                        <div class="card border-0 shadow-sm">
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Ruangan</th>
+                                            <th>Tanggal</th>
+                                            <th>Jam</th>
+                                            <th>Total Pembayaran</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach ($latestBookings as $booking)
+                                            <tr>
+                                                <td class="fw-semibold">{{ $booking->room->name ?? 'Ruangan tidak tersedia' }}</td>
+                                                <td>{{ \Carbon\Carbon::parse($booking->booking_date)->format('d-m-Y') }}</td>
+                                                <td>
+                                                    {{ \Carbon\Carbon::parse($booking->start_time)->format('H:i') }}
+                                                    -
+                                                    {{ \Carbon\Carbon::parse($booking->end_time)->format('H:i') }}
+                                                </td>
+                                                <td>Rp{{ number_format((float) $booking->amountForDisplay(), 0, ',', '.') }}</td>
+                                                <td>
+                                                    @if ($booking->status === 'pending')
+                                                        Menunggu Persetujuan
+                                                    @elseif ($booking->status === 'approved')
+                                                        Disetujui
+                                                    @elseif ($booking->status === 'rejected')
+                                                        Ditolak
+                                                    @else
+                                                        Status tidak diketahui
+                                                    @endif
+                                                </td>
+                                            </tr>
+                                        @endforeach
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    @endif
+                </section>
+
                 <section class="employee-account-card" aria-labelledby="employee-account-heading">
                     <div class="employee-account-heading">
                         <span class="employee-action-icon employee-action-icon-violet"><svg><use href="#employee-icon-user"></use></svg></span>

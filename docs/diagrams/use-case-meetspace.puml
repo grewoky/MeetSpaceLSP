@@ -1,0 +1,101 @@
+@startuml
+title Use Case Diagram\nSistem MeetSpace
+left to right direction
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam actorStyle stickman
+skinparam linetype polyline
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 14
+skinparam title {
+  BorderColor #1F2937
+  BackgroundColor #FFFFFF
+  FontColor #17212F
+}
+skinparam rectangle {
+  BorderColor #17212F
+  FontColor #17212F
+}
+skinparam usecase {
+  BorderColor #6B7280
+  FontColor #17212F
+}
+skinparam package {
+  BorderColor #AEBAC8
+  FontColor #17212F
+}
+
+actor "Karyawan" as Karyawan
+actor "Admin" as Admin
+
+rectangle "Sistem MeetSpace" as Sistem #FFFFFF {
+  package "Layanan Karyawan" as LayananKaryawan #E8F1FF {
+    usecase "Login" as KLogin
+    usecase "Registrasi akun" as KRegistrasi
+    usecase "Memeriksa status\npendaftaran" as KStatusDaftar
+    usecase "Melihat dashboard" as KDashboard
+    usecase "Melihat ruang meeting" as KRuang
+    usecase "Mengajukan booking" as KBooking
+    usecase "Melihat riwayat dan\nstatus booking" as KRiwayat
+    usecase "Mengirim bukti\npembayaran QRIS" as KBukti
+    usecase "Melihat status\npembayaran" as KStatusBayar
+    usecase "Melihat pengumuman" as KPengumuman
+    usecase "Memulihkan kata sandi\nmelalui email" as KReset
+    usecase "Logout" as KLogout
+  }
+
+  package "Layanan Admin" as LayananAdmin #F4EAF7 {
+    usecase "Login" as ALogin
+    usecase "Melihat dashboard" as ADashboard
+    usecase "Melihat daftar pendaftaran" as ADaftarKaryawan
+    usecase "Menerima atau menolak\npendaftaran" as AReviewKaryawan
+    package "Pengelolaan ruang (CRUD)" {
+      usecase "Menambah ruang meeting" as ATambahRuang
+      usecase "Mengubah ruang meeting" as AUbahRuang
+      usecase "Menghapus ruang meeting" as AHapusRuang
+    }
+    usecase "Melihat daftar booking" as ADaftarBooking
+    usecase "Menerima atau menolak\nbooking" as AReviewBooking
+    usecase "Melihat daftar pembayaran" as ADaftarPembayaran
+    usecase "Memeriksa bukti dan\nmemverifikasi pembayaran" as AReviewPembayaran
+    package "Pengelolaan pengumuman (CRUD)" {
+      usecase "Menambah pengumuman" as ATambahPengumuman
+      usecase "Mengubah pengumuman" as AUbahPengumuman
+      usecase "Menghapus pengumuman" as AHapusPengumuman
+    }
+    usecase "Memulihkan kata sandi\nmelalui email" as AReset
+    usecase "Logout" as ALogout
+  }
+}
+
+Karyawan -- KLogin
+Karyawan -- KRegistrasi
+Karyawan -- KStatusDaftar
+Karyawan -- KDashboard
+Karyawan -- KRuang
+Karyawan -- KBooking
+Karyawan -- KRiwayat
+Karyawan -- KBukti
+Karyawan -- KStatusBayar
+Karyawan -- KPengumuman
+Karyawan -- KReset
+Karyawan -- KLogout
+
+Admin -- ALogin
+Admin -- ADashboard
+Admin -- ADaftarKaryawan
+Admin -- AReviewKaryawan
+Admin -- ATambahRuang
+Admin -- AUbahRuang
+Admin -- AHapusRuang
+Admin -- ADaftarBooking
+Admin -- AReviewBooking
+Admin -- ADaftarPembayaran
+Admin -- AReviewPembayaran
+Admin -- ATambahPengumuman
+Admin -- AUbahPengumuman
+Admin -- AHapusPengumuman
+Admin -- AReset
+Admin -- ALogout
+@enduml

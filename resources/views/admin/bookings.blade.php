@@ -55,6 +55,7 @@
                                     <th>Ruangan</th>
                                     <th>Tanggal</th>
                                     <th>Jam</th>
+                                    <th>Total Pembayaran</th>
                                     <th>Status</th>
                                     <th>Aksi</th>
                                 </tr>
@@ -86,6 +87,10 @@
                                             {{ \Carbon\Carbon::parse($booking->start_time)->format('H:i') }}
                                             -
                                             {{ \Carbon\Carbon::parse($booking->end_time)->format('H:i') }}
+                                        </td>
+
+                                        <td class="fw-semibold">
+                                            Rp{{ number_format((float) $booking->amountForDisplay(), 0, ',', '.') }}
                                         </td>
 
                                         <td>

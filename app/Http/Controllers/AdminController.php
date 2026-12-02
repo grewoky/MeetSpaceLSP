@@ -25,10 +25,16 @@ class AdminController extends Controller
             ->where('registration_status', 'approved')
             ->count();
 
+        $latestBookings = Booking::with(['user', 'room', 'payment'])
+            ->latest()
+            ->limit(5)
+            ->get();
+
         return view('admin.dashboard', compact(
             'totalEmployees',
             'pendingRegistrations',
-            'approvedRegistrations'
+            'approvedRegistrations',
+            'latestBookings',
         ));
     }
 
@@ -91,7 +97,7 @@ class AdminController extends Controller
      */
     public function bookings(): View
     {
-        $bookings = Booking::with(['user', 'room'])
+        $bookings = Booking::with(['user', 'room', 'payment'])
             ->latest()
             ->get();
 

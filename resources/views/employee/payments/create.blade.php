@@ -48,7 +48,7 @@
 
                         <p class="text-secondary mb-1">Total Pembayaran</p>
                         <h3 class="fw-bold text-primary">
-                            Rp50.000
+                            Rp{{ number_format((float) $booking->amountForDisplay(), 0, ',', '.') }}
                         </h3>
                     </div>
                 </div>
@@ -62,7 +62,8 @@
                         <h5 class="fw-bold mb-2">Pembayaran melalui QRIS</h5>
 
                         <p class="text-secondary">
-                            Pindai kode QRIS berikut menggunakan aplikasi pembayaran Anda.
+                            QRIS ini digunakan sebagai simulasi pembayaran manual, bukan payment gateway.
+                            Bayarkan nominal yang tertera, lalu unggah bukti transaksi untuk diverifikasi Admin.
                         </p>
 
                         <img

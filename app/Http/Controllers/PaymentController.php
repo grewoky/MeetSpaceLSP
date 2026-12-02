@@ -83,7 +83,7 @@ class PaymentController extends Controller
         Payment::updateOrCreate(
             ['booking_id' => $booking->id],
             [
-                'amount' => 50000,
+                'amount' => $payment?->amount ?? $booking->amountForDisplay(),
                 'payment_proof' => $path,
                 'status' => 'pending',
             ]

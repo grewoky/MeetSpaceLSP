@@ -13,6 +13,7 @@ it('renders the admin summary and working management links', function () {
         'totalEmployees' => 12,
         'pendingRegistrations' => 3,
         'approvedRegistrations' => 9,
+        'latestBookings' => collect(),
     ])->render();
 
     expect($html)

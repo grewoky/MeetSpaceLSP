@@ -540,6 +540,25 @@ textarea.form-control {
     min-height: 74px;
 }
 
+.ms-public-navbar .ms-register-btn {
+    border-color: #193b67;
+    background-color: #fff;
+    color: #193b67;
+}
+
+.ms-public-navbar .ms-register-btn:hover {
+    border-color: #193b67;
+    background-color: #193b67;
+    color: #fff;
+}
+
+.ms-public-navbar .ms-register-btn:focus-visible:not(:hover) {
+    border-color: #193b67;
+    background-color: #fff;
+    color: #193b67;
+    box-shadow: 0 0 0 0.25rem rgba(25, 59, 103, 0.25);
+}
+
 .ms-public-hero {
     position: relative;
     overflow: hidden;

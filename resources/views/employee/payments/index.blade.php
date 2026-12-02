@@ -78,7 +78,7 @@
                         <div class="col-md-6 mb-3">
                             <small class="text-secondary">Total Pembayaran</small>
                             <p class="fw-semibold mb-0">
-                                Rp{{ number_format($booking->payment->amount ?? 50000, 0, ',', '.') }}
+                                Rp{{ number_format((float) $booking->amountForDisplay(), 0, ',', '.') }}
                             </p>
                         </div>
                     </div>
