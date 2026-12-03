@@ -140,6 +140,16 @@ it('renders the navbar links, section anchors, and responsive toggler', function
         ->assertSee(route('register'), false);
 });
 
+it('renders the supplied meeting room video with accessible playback controls', function () {
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertSee(asset('videos/meeting_room2.mp4'), false)
+        ->assertSee('controls', false)
+        ->assertSee('playsinline', false)
+        ->assertSee('preload="metadata"', false)
+        ->assertSee(asset('images/meeting-room-poster.jpg'), false);
+});
+
 it('routes full-list links to pages available for the signed-in role', function () {
     for ($number = 1; $number <= 7; $number++) {
         createWelcomePageAnnouncement([

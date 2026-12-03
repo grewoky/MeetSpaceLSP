@@ -13,10 +13,6 @@
     <main class="container py-5 ms-page-content">
 
         <div class="mb-4">
-            <a href="{{ route('admin.dashboard') }}"
-               class="text-decoration-none">
-                &larr; Kembali ke Dasbor
-            </a>
 
             <h3 class="ms-page-title mt-3">Verifikasi Pendaftaran</h3>
             <p class="ms-page-description">
@@ -33,6 +29,54 @@
 
         <div class="card border-0 shadow-sm rounded-4">
             <div class="card-body p-4">
+                <form method="GET" action="{{ route('admin.registrations') }}" class="mb-3">
+                    <div class="row g-2 align-items-end">
+                        <div class="col-md-5">
+                            <label for="registration-search" class="form-label">Cari karyawan</label>
+                            <input
+                                id="registration-search"
+                                type="search"
+                                name="search"
+                                value="{{ request('search') }}"
+                                class="form-control"
+                                placeholder="Nama atau email"
+                            >
+                            @error('search')
+                                <div class="text-danger small mt-1">{{ $message }}</div>
+                            @enderror
+                        </div>
+                        <div class="col-sm-6 col-md-3">
+                            <label for="registration-status" class="form-label">Status pendaftaran</label>
+                            <select id="registration-status" name="status" class="form-select">
+                                <option value="">Semua status</option>
+                                <option value="pending" @selected(request('status') === 'pending')>Pending</option>
+                                <option value="approved" @selected(request('status') === 'approved')>Approved</option>
+                                <option value="rejected" @selected(request('status') === 'rejected')>Rejected</option>
+                            </select>
+                            @error('status')
+                                <div class="text-danger small mt-1">{{ $message }}</div>
+                            @enderror
+                        </div>
+                        <div class="col-sm-6 col-md-3">
+                            <label for="registration-sort" class="form-label">Urutkan</label>
+                            <select id="registration-sort" name="sort" class="form-select">
+                                <option value="newest" @selected(request('sort', 'newest') === 'newest')>Tanggal terbaru</option>
+                                <option value="oldest" @selected(request('sort') === 'oldest')>Tanggal terlama</option>
+                                <option value="name_asc" @selected(request('sort') === 'name_asc')>Nama A-Z</option>
+                                <option value="name_desc" @selected(request('sort') === 'name_desc')>Nama Z-A</option>
+                            </select>
+                            @error('sort')
+                                <div class="text-danger small mt-1">{{ $message }}</div>
+                            @enderror
+                        </div>
+                    </div>
+                    <div class="d-flex gap-2 mt-3">
+                        <button type="submit" class="btn btn-primary">Terapkan</button>
+                        @if (request()->hasAny(['search', 'status', 'sort']))
+                            <a href="{{ route('admin.registrations') }}" class="btn btn-outline-secondary">Reset</a>
+                        @endif
+                    </div>
+                </form>
 
                 <div class="table-responsive">
                     <table class="table table-hover align-middle">
@@ -50,7 +94,7 @@
                         <tbody>
                             @forelse ($registrations as $registration)
                                 <tr>
-                                    <td>{{ $loop->iteration }}</td>
+                                    <td>{{ $registrations->firstItem() + $loop->index }}</td>
 
                                     <td class="fw-semibold">
                                         {{ $registration->name }}
@@ -117,7 +161,7 @@
                             @empty
                                 <tr>
                                     <td colspan="6" class="text-center text-secondary py-4">
-                                        Belum ada pendaftaran karyawan.
+                                        {{ request()->hasAny(['search', 'status']) ? 'Tidak ditemukan pendaftaran yang sesuai.' : 'Belum ada pendaftaran karyawan.' }}
                                     </td>
                                 </tr>
                             @endforelse
@@ -125,6 +169,7 @@
                     </table>
                 </div>
 
+                <x-list-pagination :items="$registrations" label="pendaftaran" />
             </div>
         </div>
 

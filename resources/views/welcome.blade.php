@@ -176,6 +176,34 @@
             </div>
         </section>
 
+        <section class="ms-public-video-section">
+            <div class="container-xl">
+                <div class="row align-items-end mb-4">
+                    <div class="col-lg-8">
+                        <span class="ms-section-eyebrow">JELAJAHI MEETSPACE</span>
+                        <h2 class="ms-section-title">Ruang untuk kolaborasi yang lebih baik.</h2>
+                        <p class="ms-section-description mb-0">
+                            Lihat suasana ruang meeting yang tersedia untuk mendukung pertemuan tim Anda.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="ms-public-video-frame">
+                    <video
+                        class="ms-public-video"
+                        controls
+                        playsinline
+                        preload="metadata"
+                        poster="{{ asset('images/meeting-room-poster.jpg') }}"
+                        aria-label="Video suasana ruang meeting MeetSpace"
+                    >
+                        <source src="{{ asset('videos/meeting_room2.mp4') }}" type="video/mp4">
+                        Browser Anda tidak mendukung pemutaran video.
+                    </video>
+                </div>
+            </div>
+        </section>
+
         <section id="pilihan-ruangan" class="ms-public-preview-section">
             <div class="container-xl">
                 <div class="row align-items-end mb-4">

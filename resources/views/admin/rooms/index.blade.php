@@ -34,6 +34,55 @@
 
         <div class="card border-0 shadow-sm">
             <div class="card-body">
+                <form method="GET" action="{{ route('admin.rooms.index') }}" class="mb-3">
+                    <div class="row g-2 align-items-end">
+                        <div class="col-md-6">
+                            <label for="room-search" class="form-label">Cari ruangan</label>
+                            <input
+                                id="room-search"
+                                type="search"
+                                name="search"
+                                value="{{ request('search') }}"
+                                class="form-control"
+                                placeholder="Nama ruangan atau lokasi"
+                            >
+                            @error('search')
+                                <div class="text-danger small mt-1">{{ $message }}</div>
+                            @enderror
+                        </div>
+                        <div class="col-sm-6 col-md-3">
+                            <label for="room-status" class="form-label">Status ruangan</label>
+                            <select id="room-status" name="status" class="form-select">
+                                <option value="">Semua status</option>
+                                <option value="available" @selected(request('status') === 'available')>Tersedia</option>
+                                <option value="maintenance" @selected(request('status') === 'maintenance')>Dalam perbaikan</option>
+                            </select>
+                            @error('status')
+                                <div class="text-danger small mt-1">{{ $message }}</div>
+                            @enderror
+                        </div>
+                        <div class="col-sm-6 col-md-3">
+                            <label for="room-sort" class="form-label">Urutkan</label>
+                            <select id="room-sort" name="sort" class="form-select">
+                                <option value="newest" @selected(request('sort', 'newest') === 'newest')>Tanggal terbaru</option>
+                                <option value="oldest" @selected(request('sort') === 'oldest')>Tanggal terlama</option>
+                                <option value="name_asc" @selected(request('sort') === 'name_asc')>Nama A-Z</option>
+                                <option value="name_desc" @selected(request('sort') === 'name_desc')>Nama Z-A</option>
+                                <option value="capacity_asc" @selected(request('sort') === 'capacity_asc')>Kapasitas terkecil</option>
+                                <option value="capacity_desc" @selected(request('sort') === 'capacity_desc')>Kapasitas terbesar</option>
+                            </select>
+                            @error('sort')
+                                <div class="text-danger small mt-1">{{ $message }}</div>
+                            @enderror
+                        </div>
+                    </div>
+                    <div class="d-flex gap-2 mt-3">
+                        <button type="submit" class="btn btn-primary">Terapkan</button>
+                        @if (request()->hasAny(['search', 'status', 'sort']))
+                            <a href="{{ route('admin.rooms.index') }}" class="btn btn-outline-secondary">Reset</a>
+                        @endif
+                    </div>
+                </form>
 
                 <div class="table-responsive">
                     <table class="table table-hover align-middle">
@@ -51,7 +100,7 @@
                         <tbody>
                             @forelse ($rooms as $room)
                                 <tr>
-                                    <td>{{ $loop->iteration }}</td>
+                                    <td>{{ $rooms->firstItem() + $loop->index }}</td>
                                     <td class="fw-semibold">{{ $room->name }}</td>
                                     <td>{{ $room->capacity }} orang</td>
                                     <td>{{ $room->location }}</td>
@@ -87,7 +136,7 @@
                             @empty
                                 <tr>
                                     <td colspan="6" class="text-center text-secondary py-4">
-                                        Belum ada data ruangan.
+                                        {{ request()->hasAny(['search', 'status']) ? 'Tidak ditemukan ruangan yang sesuai.' : 'Belum ada data ruangan.' }}
                                     </td>
                                 </tr>
                             @endforelse
@@ -96,6 +145,7 @@
                     </table>
                 </div>
 
+                <x-list-pagination :items="$rooms" label="ruangan" />
             </div>
         </div>
     </main>

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Booking;
 use App\Models\Room;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -33,10 +34,43 @@ class BookingController extends Controller
     // Menampilkan riwayat pemesanan milik karyawan yang sedang login
     public function index(Request $request): View
     {
-        $bookings = Booking::with(['room', 'payment'])
+        $validated = $request->validate([
+            'search' => ['nullable', 'string', 'max:255'],
+            'status' => ['nullable', 'in:pending,approved,rejected'],
+            'date_from' => ['nullable', 'date_format:Y-m-d'],
+            'date_to' => ['nullable', 'date_format:Y-m-d', 'after_or_equal:date_from'],
+            'sort' => ['nullable', 'in:newest,oldest'],
+        ]);
+        $search = trim($validated['search'] ?? '');
+        $sort = $validated['sort'] ?? 'newest';
+        $direction = $sort === 'oldest' ? 'asc' : 'desc';
+
+        $query = Booking::with(['room', 'payment'])
             ->where('user_id', $request->user()->id)
-            ->latest()
-            ->get();
+            ->when($search !== '', function (Builder $query) use ($search): void {
+                $pattern = "%{$search}%";
+
+                $query->where(function (Builder $query) use ($pattern): void {
+                    $query->whereHas('room', function (Builder $roomQuery) use ($pattern): void {
+                        $roomQuery->where('name', 'like', $pattern)
+                            ->orWhere('location', 'like', $pattern);
+                    })->orWhere('booking_date', 'like', $pattern);
+                });
+            })
+            ->when($validated['status'] ?? null, function (Builder $query, string $status): void {
+                $query->where('status', $status);
+            })
+            ->when($validated['date_from'] ?? null, function (Builder $query, string $dateFrom): void {
+                $query->whereDate('booking_date', '>=', $dateFrom);
+            })
+            ->when($validated['date_to'] ?? null, function (Builder $query, string $dateTo): void {
+                $query->whereDate('booking_date', '<=', $dateTo);
+            })
+            ->orderBy('booking_date', $direction)
+            ->orderByDesc('id');
+        $bookings = $query
+            ->paginate(10)
+            ->withQueryString();
 
         return view('employee.bookings.index', compact('bookings'));
     }

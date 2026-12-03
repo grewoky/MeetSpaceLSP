@@ -21,6 +21,56 @@
             </a>
         </div>
 
+        <form method="GET" action="{{ route('employee.rooms') }}" class="mb-4">
+            <div class="row g-2 align-items-end">
+                <div class="col-md-6">
+                    <label for="room-search" class="form-label">Cari ruangan</label>
+                    <input
+                        id="room-search"
+                        type="search"
+                        name="search"
+                        value="{{ request('search') }}"
+                        class="form-control"
+                        placeholder="Nama, lokasi, atau deskripsi"
+                    >
+                    @error('search')
+                        <div class="text-danger small mt-1">{{ $message }}</div>
+                    @enderror
+                </div>
+                <div class="col-sm-6 col-md-3">
+                    <label for="room-status" class="form-label">Status ruangan</label>
+                    <select id="room-status" name="status" class="form-select">
+                        <option value="">Semua status</option>
+                        <option value="available" @selected(request('status') === 'available')>Tersedia</option>
+                        <option value="maintenance" @selected(request('status') === 'maintenance')>Dalam perbaikan</option>
+                    </select>
+                    @error('status')
+                        <div class="text-danger small mt-1">{{ $message }}</div>
+                    @enderror
+                </div>
+                <div class="col-sm-6 col-md-3">
+                    <label for="room-sort" class="form-label">Urutkan</label>
+                    <select id="room-sort" name="sort" class="form-select">
+                        <option value="newest" @selected(request('sort', 'newest') === 'newest')>Tanggal terbaru</option>
+                        <option value="oldest" @selected(request('sort') === 'oldest')>Tanggal terlama</option>
+                        <option value="name_asc" @selected(request('sort') === 'name_asc')>Nama A-Z</option>
+                        <option value="name_desc" @selected(request('sort') === 'name_desc')>Nama Z-A</option>
+                        <option value="capacity_asc" @selected(request('sort') === 'capacity_asc')>Kapasitas terkecil</option>
+                        <option value="capacity_desc" @selected(request('sort') === 'capacity_desc')>Kapasitas terbesar</option>
+                    </select>
+                    @error('sort')
+                        <div class="text-danger small mt-1">{{ $message }}</div>
+                    @enderror
+                </div>
+            </div>
+            <div class="d-flex gap-2 mt-3">
+                <button type="submit" class="btn btn-primary">Terapkan</button>
+                @if (request()->hasAny(['search', 'status', 'sort']))
+                    <a href="{{ route('employee.rooms') }}" class="btn btn-outline-secondary">Reset</a>
+                @endif
+            </div>
+        </form>
+
         <div class="row g-4">
 
             @forelse ($rooms as $room)
@@ -80,9 +130,9 @@
                 <div class="col-12">
                     <div class="card border-0 shadow-sm">
                         <div class="card-body text-center py-5">
-                            <h5 class="fw-bold">Belum Ada Ruangan</h5>
+                            <h5 class="fw-bold">{{ request()->hasAny(['search', 'status']) ? 'Tidak Ada Hasil Pencarian' : 'Belum Ada Ruangan' }}</h5>
                             <p class="text-secondary mb-0">
-                                Saat ini belum ada ruang meeting yang terdaftar.
+                                {{ request()->hasAny(['search', 'status']) ? 'Coba ubah pencarian atau filter Anda.' : 'Saat ini belum ada ruang meeting yang terdaftar.' }}
                             </p>
                         </div>
                     </div>
@@ -91,6 +141,7 @@
 
         </div>
 
+        <x-list-pagination :items="$rooms" label="ruangan" />
     </main>
     </x-employee-layout>
 </body>

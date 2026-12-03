@@ -39,6 +39,52 @@
 
         <div class="card border-0 shadow-sm rounded-4">
             <div class="card-body">
+                <form method="GET" action="{{ route('admin.announcements.index') }}" class="row g-2 align-items-end mb-3">
+                    <div class="col-lg-4">
+                        <label for="announcement-search" class="form-label">Cari pengumuman</label>
+                        <input
+                            id="announcement-search"
+                            type="search"
+                            name="search"
+                            value="{{ request('search') }}"
+                            class="form-control"
+                            placeholder="Judul atau isi"
+                        >
+                        @error('search')
+                            <div class="text-danger small mt-1">{{ $message }}</div>
+                        @enderror
+                    </div>
+                    <div class="col-sm-6 col-lg-2">
+                        <label for="announcement-date-from" class="form-label">Dari tanggal</label>
+                        <input id="announcement-date-from" type="date" name="date_from" value="{{ request('date_from') }}" class="form-control">
+                        @error('date_from')
+                            <div class="text-danger small mt-1">{{ $message }}</div>
+                        @enderror
+                    </div>
+                    <div class="col-sm-6 col-lg-2">
+                        <label for="announcement-date-to" class="form-label">Sampai tanggal</label>
+                        <input id="announcement-date-to" type="date" name="date_to" value="{{ request('date_to') }}" class="form-control">
+                        @error('date_to')
+                            <div class="text-danger small mt-1">{{ $message }}</div>
+                        @enderror
+                    </div>
+                    <div class="col-sm-6 col-lg-2">
+                        <label for="announcement-sort" class="form-label">Urutan</label>
+                        <select id="announcement-sort" name="sort" class="form-select">
+                            <option value="recent" @selected(request('sort', 'recent') === 'recent')>Terbaru</option>
+                            <option value="oldest" @selected(request('sort') === 'oldest')>Terlama</option>
+                        </select>
+                        @error('sort')
+                            <div class="text-danger small mt-1">{{ $message }}</div>
+                        @enderror
+                    </div>
+                    <div class="col-sm-6 col-lg-2 d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">Terapkan</button>
+                        @if (request()->hasAny(['search', 'date_from', 'date_to', 'sort']))
+                            <a href="{{ route('admin.announcements.index') }}" class="btn btn-outline-secondary">Reset</a>
+                        @endif
+                    </div>
+                </form>
 
                 <div class="table-responsive">
                     <table class="table table-hover align-middle">
@@ -57,7 +103,7 @@
                         <tbody>
                             @forelse($announcements as $announcement)
                                 <tr>
-                                    <td>{{ $loop->iteration }}</td>
+                                    <td>{{ $announcements->firstItem() + $loop->index }}</td>
 
                                     <td class="fw-semibold">
                                         {{ $announcement->title }}
@@ -108,7 +154,7 @@
                             @empty
                                 <tr>
                                     <td colspan="6" class="text-center text-muted py-4">
-                                        Belum ada pengumuman.
+                                        {{ request()->hasAny(['search', 'date_from', 'date_to']) ? 'Tidak ditemukan pengumuman yang sesuai filter.' : 'Belum ada pengumuman.' }}
                                     </td>
                                 </tr>
                             @endforelse
@@ -117,6 +163,7 @@
                     </table>
                 </div>
 
+                <x-list-pagination :items="$announcements" label="pengumuman" />
             </div>
         </div>
 

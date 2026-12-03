@@ -1,7 +1,9 @@
 <?php
 
 use App\Models\User;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\ViewErrorBag;
 
 it('renders the admin summary and working management links', function () {
     $admin = new User;
@@ -13,7 +15,8 @@ it('renders the admin summary and working management links', function () {
         'totalEmployees' => 12,
         'pendingRegistrations' => 3,
         'approvedRegistrations' => 9,
-        'latestBookings' => collect(),
+        'latestBookings' => new LengthAwarePaginator([], 0, 10),
+        'errors' => new ViewErrorBag,
     ])->render();
 
     expect($html)

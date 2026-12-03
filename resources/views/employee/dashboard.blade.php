@@ -91,7 +91,7 @@
                 <section class="employee-actions-section" aria-labelledby="employee-bookings-heading">
                     <div class="employee-section-heading">
                         <div>
-                            <h2 id="employee-bookings-heading">Booking terbaru</h2>
+                            <h2 id="employee-bookings-heading">Riwayat Booking</h2>
                             <p>Nominal mengikuti durasi booking dan tarif yang tersimpan.</p>
                         </div>
                         <a href="{{ route('employee.bookings.index') }}" class="btn btn-outline-primary btn-sm">
@@ -99,10 +99,73 @@
                         </a>
                     </div>
 
+                    <form method="GET" action="{{ route('employee.dashboard') }}" class="card border-0 shadow-sm mb-3">
+                        <div class="card-body">
+                            <div class="row g-2 align-items-end">
+                                <div class="col-lg-4">
+                                    <label for="dashboard-booking-search" class="form-label">Cari booking</label>
+                                    <input
+                                        id="dashboard-booking-search"
+                                        type="search"
+                                        name="search"
+                                        value="{{ request('search') }}"
+                                        class="form-control"
+                                        placeholder="Nama ruangan atau tanggal booking"
+                                    >
+                                    @error('search')
+                                        <div class="text-danger small mt-1">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                                <div class="col-sm-6 col-lg-2">
+                                    <label for="dashboard-booking-status" class="form-label">Status</label>
+                                    <select id="dashboard-booking-status" name="status" class="form-select">
+                                        <option value="">Semua status</option>
+                                        <option value="pending" @selected(request('status') === 'pending')>Pending</option>
+                                        <option value="approved" @selected(request('status') === 'approved')>Approved</option>
+                                        <option value="rejected" @selected(request('status') === 'rejected')>Rejected</option>
+                                    </select>
+                                    @error('status')
+                                        <div class="text-danger small mt-1">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                                <div class="col-sm-6 col-lg-2">
+                                    <label for="dashboard-booking-date-from" class="form-label">Dari tanggal</label>
+                                    <input id="dashboard-booking-date-from" type="date" name="date_from" value="{{ request('date_from') }}" class="form-control">
+                                    @error('date_from')
+                                        <div class="text-danger small mt-1">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                                <div class="col-sm-6 col-lg-2">
+                                    <label for="dashboard-booking-date-to" class="form-label">Sampai tanggal</label>
+                                    <input id="dashboard-booking-date-to" type="date" name="date_to" value="{{ request('date_to') }}" class="form-control">
+                                    @error('date_to')
+                                        <div class="text-danger small mt-1">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                                <div class="col-sm-6 col-lg-2">
+                                    <label for="dashboard-booking-sort" class="form-label">Urutkan</label>
+                                    <select id="dashboard-booking-sort" name="sort" class="form-select">
+                                        <option value="newest" @selected(request('sort', 'newest') === 'newest')>Terbaru</option>
+                                        <option value="oldest" @selected(request('sort') === 'oldest')>Terlama</option>
+                                    </select>
+                                    @error('sort')
+                                        <div class="text-danger small mt-1">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                            </div>
+                            <div class="d-flex gap-2 mt-3">
+                                <button type="submit" class="btn btn-primary">Terapkan</button>
+                                @if (request()->hasAny(['search', 'status', 'date_from', 'date_to', 'sort']))
+                                    <a href="{{ route('employee.dashboard') }}" class="btn btn-outline-secondary">Reset</a>
+                                @endif
+                            </div>
+                        </div>
+                    </form>
+
                     @if ($latestBookings->isEmpty())
                         <div class="card border-0 shadow-sm">
                             <div class="card-body text-secondary">
-                                Belum ada booking.
+                                {{ request()->hasAny(['search', 'status', 'date_from', 'date_to']) ? 'Tidak ada booking yang sesuai dengan pencarian atau filter.' : 'Belum ada booking.' }}
                             </div>
                         </div>
                     @else
@@ -147,6 +210,8 @@
                             </div>
                         </div>
                     @endif
+
+                    <x-list-pagination :items="$latestBookings" label="booking" />
                 </section>
 
                 <section class="employee-account-card" aria-labelledby="employee-account-heading">

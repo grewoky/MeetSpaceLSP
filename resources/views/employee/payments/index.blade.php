@@ -33,6 +33,68 @@
             </div>
         @endif
 
+        <form method="GET" action="{{ route('employee.payments.index') }}" class="mb-4">
+            <div class="row g-2 align-items-end">
+                <div class="col-lg-4">
+                    <label for="payment-search" class="form-label">Cari riwayat pembayaran</label>
+                    <input
+                        id="payment-search"
+                        type="search"
+                        name="search"
+                        value="{{ request('search') }}"
+                        class="form-control"
+                        placeholder="Nama ruangan atau tanggal booking"
+                    >
+                    @error('search')
+                        <div class="text-danger small mt-1">{{ $message }}</div>
+                    @enderror
+                </div>
+                <div class="col-sm-6 col-lg-2">
+                    <label for="payment-status" class="form-label">Status pembayaran</label>
+                    <select id="payment-status" name="status" class="form-select">
+                        <option value="">Semua status</option>
+                        <option value="unpaid" @selected(request('status') === 'unpaid')>Belum dibayar</option>
+                        <option value="pending" @selected(request('status') === 'pending')>Pending</option>
+                        <option value="approved" @selected(request('status') === 'approved')>Approved</option>
+                        <option value="rejected" @selected(request('status') === 'rejected')>Rejected</option>
+                    </select>
+                    @error('status')
+                        <div class="text-danger small mt-1">{{ $message }}</div>
+                    @enderror
+                </div>
+                <div class="col-sm-6 col-lg-2">
+                    <label for="payment-date-from" class="form-label">Booking dari</label>
+                    <input id="payment-date-from" type="date" name="date_from" value="{{ request('date_from') }}" class="form-control">
+                    @error('date_from')
+                        <div class="text-danger small mt-1">{{ $message }}</div>
+                    @enderror
+                </div>
+                <div class="col-sm-6 col-lg-2">
+                    <label for="payment-date-to" class="form-label">Booking sampai</label>
+                    <input id="payment-date-to" type="date" name="date_to" value="{{ request('date_to') }}" class="form-control">
+                    @error('date_to')
+                        <div class="text-danger small mt-1">{{ $message }}</div>
+                    @enderror
+                </div>
+                <div class="col-sm-6 col-lg-2">
+                    <label for="payment-sort" class="form-label">Urutkan</label>
+                    <select id="payment-sort" name="sort" class="form-select">
+                        <option value="newest" @selected(request('sort', 'newest') === 'newest')>Terbaru</option>
+                        <option value="oldest" @selected(request('sort') === 'oldest')>Terlama</option>
+                    </select>
+                    @error('sort')
+                        <div class="text-danger small mt-1">{{ $message }}</div>
+                    @enderror
+                </div>
+            </div>
+            <div class="d-flex gap-2 mt-3">
+                <button type="submit" class="btn btn-primary">Terapkan</button>
+                @if (request()->hasAny(['search', 'status', 'date_from', 'date_to', 'sort']))
+                    <a href="{{ route('employee.payments.index') }}" class="btn btn-outline-secondary">Reset</a>
+                @endif
+            </div>
+        </form>
+
         @forelse ($bookings as $booking)
 
             <div class="card border-0 shadow-sm rounded-4 mb-4">
@@ -113,19 +175,22 @@
 
             <div class="card border-0 shadow-sm rounded-4">
             <div class="card-body ms-empty-state">
-                <h5>Belum Ada Riwayat Pembayaran</h5>
+                <h5>{{ request()->hasAny(['search', 'status', 'date_from', 'date_to']) ? 'Tidak Ada Hasil Pencarian' : 'Belum Ada Riwayat Pembayaran' }}</h5>
                 <p class="mb-3">
-                        Kamu belum memiliki pemesanan ruang rapat.
+                        {{ request()->hasAny(['search', 'status', 'date_from', 'date_to']) ? 'Coba ubah pencarian atau filter Anda.' : 'Kamu belum memiliki pemesanan ruang rapat.' }}
                     </p>
 
-                    <a href="{{ route('employee.rooms') }}" class="btn btn-primary">
-                        Lihat Ruangan
-                    </a>
+                    @unless (request()->hasAny(['search', 'status', 'date_from', 'date_to']))
+                        <a href="{{ route('employee.rooms') }}" class="btn btn-primary">
+                            Lihat Ruangan
+                        </a>
+                    @endunless
                 </div>
             </div>
 
         @endforelse
 
+        <x-list-pagination :items="$bookings" label="pemesanan" />
     </main>
     </x-employee-layout>
 </body>
