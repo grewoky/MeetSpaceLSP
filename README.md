@@ -49,10 +49,13 @@ Tailwind tersedia pada konfigurasi build, tetapi stylesheet aplikasi saat ini me
 
 ### a. Halaman utama dan akses
 
-- Halaman Welcome menyediakan informasi dan akses ke pendaftaran serta login.
+- Halaman Welcome di `/` (route `home`) dapat diakses tanpa login. Navbar sticky menampilkan tautan ke Beranda, Tentang Kami, Ruangan, dan Pengumuman, serta tombol Login dan Daftar.
+- Navbar menggunakan Bootstrap collapse: menu tampil horizontal di desktop dan dapat dibuka atau ditutup melalui toggler pada tablet dan ponsel. Tautan section mengarah ke hero, informasi MeetSpace, pilihan ruangan, dan pengumuman terbaru.
+- Welcome menampilkan maksimal enam ruangan dan enam pengumuman yang diambil langsung dari tabel `rooms` dan `announcements`. Ruangan berstatus `available` diprioritaskan; pengumuman diurutkan dari tanggal terbaru. Card menampilkan status, ringkasan, tanggal, dan gambar jika tersedia; empty state ditampilkan jika tabel tidak memiliki data.
+- Pengunjung dapat melihat preview tanpa login. Tautan ke daftar lengkap mengikuti akses yang tersedia: pengunjung diarahkan ke login, sedangkan admin dan karyawan menuju halaman sesuai perannya. Landing page tidak menyediakan tombol booking langsung.
 - Akun baru mendaftar sebagai karyawan dan menunggu persetujuan administrator.
 - Middleware membatasi halaman berdasarkan autentikasi, peran, dan status akun.
-- Halaman autentikasi menampilkan video pengiring; Welcome menggunakan gambar poster.
+- Logo Welcome menggunakan aset MeetSpace yang tersedia; hero menggunakan gambar poster. Halaman autentikasi menampilkan video pengiring.
 
 ### b. Autentikasi dan pemulihan akun
 
@@ -107,14 +110,14 @@ Tailwind tersedia pada konfigurasi build, tetapi stylesheet aplikasi saat ini me
 
 | Komponen | Tanggung jawab |
 |---|---|
-| `routes/web.php` | Mendefinisikan halaman, aksi, dan middleware untuk peran pengguna. |
+| `routes/web.php` | Mendefinisikan halaman dan middleware peran; route `home` mengambil preview pengumuman dan ruangan untuk Welcome. |
 | `app/Http/Controllers/` | Menangani alur autentikasi, booking, pembayaran, ruang, pengumuman, dan dashboard. |
 | `app/Http/Middleware/` | Membatasi akses berdasarkan login, peran, serta status akun. |
 | `app/Models/` | Mendefinisikan model dan relasi Eloquent untuk pengguna, ruang, booking, pembayaran, dan pengumuman. |
 | `database/migrations/` | Mendefinisikan struktur dan perubahan skema database. |
 | `database/seeders/` | Menyiapkan data awal dan akun administrator dari konfigurasi lingkungan. |
-| `resources/views/` | Menyediakan halaman Blade untuk pengguna, administrator, autentikasi, dan halaman utama. |
-| `resources/css/`, `resources/js/` | Menyimpan stylesheet dan JavaScript yang diproses Vite. |
+| `resources/views/` | Menyediakan halaman Blade pengguna/admin, autentikasi, serta landing page publik dan card preview-nya. |
+| `resources/css/`, `resources/js/` | Menyimpan stylesheet dan JavaScript Vite, termasuk gaya landing page serta interaksi navbar Bootstrap. |
 | `public/` | Menyimpan entry point dan aset statis publik aplikasi. |
 | `storage/` | Menyimpan file unggahan dan data runtime; isi lokal umumnya tidak masuk Git. |
 | `tests/Feature/` | Menguji perilaku aplikasi melalui request dan interaksi Laravel. |
@@ -314,18 +317,19 @@ Jalankan test suite:
 php artisan test
 ```
 
-Konfigurasi test memakai SQLite in-memory agar test tidak menulis ke database pengembangan. Cakupan yang tersedia meliputi autentikasi dan status pendaftaran/akses, reset password, seeder administrator, proses booking termasuk validasi waktu dan bentrok, pembayaran/bukti pembayaran, dashboard administrator, serta navigasi sidebar.
+Konfigurasi test memakai SQLite in-memory agar test tidak menulis ke database pengembangan. Cakupan yang tersedia meliputi autentikasi dan status pendaftaran/akses, reset password, seeder administrator, proses booking termasuk validasi waktu dan bentrok, pembayaran/bukti pembayaran, dashboard administrator, navigasi sidebar, serta landing page publik—termasuk preview database, empty state, tautan navbar, dan route daftar sesuai role.
 
-Hasil pemeriksaan terakhir pada lingkungan pengembangan: **44 test passed, 277 assertions**. Hasil ini adalah hasil automated test, bukan klaim bahwa UAT formal atau pengujian lintas browser/produksi telah dilakukan.
+Hasil pemeriksaan terakhir pada lingkungan pengembangan: **50 test passed, 336 assertions**. Hasil ini adalah hasil automated test, bukan klaim bahwa UAT formal atau pengujian lintas browser/produksi telah dilakukan.
 
 Checklist UAT manual yang dapat dijalankan:
 
-1. Daftar akun karyawan, pastikan belum dapat mengakses fitur yang membutuhkan persetujuan.
-2. Setujui akun melalui admin, lalu login sebagai karyawan.
-3. Buat booking dengan durasi berbeda; coba tanggal lampau dan jadwal yang bertabrakan.
-4. Unggah bukti pembayaran, lalu periksa status dan akses bukti sebagai karyawan serta admin.
-5. Buat pengumuman dan ruang dengan gambar, lalu periksa tampilan serta file hasil upload.
-6. Uji tautan reset password dengan mailer yang dikonfigurasi.
+1. Akses Welcome tanpa login; periksa preview ruangan/pengumuman, tautan anchor, serta toggler navbar pada desktop dan ponsel.
+2. Daftar akun karyawan, pastikan belum dapat mengakses fitur yang membutuhkan persetujuan.
+3. Setujui akun melalui admin, lalu login sebagai karyawan.
+4. Buat booking dengan durasi berbeda; coba tanggal lampau dan jadwal yang bertabrakan.
+5. Unggah bukti pembayaran, lalu periksa status dan akses bukti sebagai karyawan serta admin.
+6. Buat pengumuman dan ruang dengan gambar, lalu periksa tampilan di Welcome serta halaman terkait.
+7. Uji tautan reset password dengan mailer yang dikonfigurasi.
 
 ## Repository dan Struktur Project
 
