@@ -5,14 +5,31 @@ use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\EmployeeController;
-use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\PasswordResetController;
+use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\RoomController;
+use App\Models\Announcement;
+use App\Models\Room;
 use Illuminate\Support\Facades\Route;
 
 // Halaman utama MeetSpace
 Route::get('/', function () {
-    return view('welcome');
+    $announcementPreview = Announcement::query()
+        ->orderByDesc('created_at')
+        ->orderByDesc('id')
+        ->limit(7)
+        ->get();
+    $hasMoreAnnouncements = $announcementPreview->count() > 6;
+    $announcements = $announcementPreview->take(6);
+
+    $rooms = Room::query()
+        ->orderByRaw("CASE WHEN status = 'available' THEN 0 ELSE 1 END")
+        ->orderBy('name')
+        ->orderBy('id')
+        ->limit(6)
+        ->get();
+
+    return view('welcome', compact('announcements', 'hasMoreAnnouncements', 'rooms'));
 })->name('home');
 
 // Route untuk pengguna yang belum login

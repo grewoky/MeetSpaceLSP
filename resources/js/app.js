@@ -55,3 +55,75 @@ if (authShell) {
         setAuthMode(mode, window.location.pathname, false);
     });
 }
+
+const publicNavbar = document.querySelector('[data-public-navbar]');
+
+if (publicNavbar) {
+    const navigationLinks = [...publicNavbar.querySelectorAll('[data-public-nav-link]')];
+    const navigationSections = navigationLinks
+        .map((link) => document.querySelector(link.getAttribute('href')))
+        .filter(Boolean);
+    const navbarCollapse = publicNavbar.querySelector('#msPublicNavbar');
+    const navbarToggler = publicNavbar.querySelector('.navbar-toggler');
+
+    const setActiveNavigationLink = (hash) => {
+        navigationLinks.forEach((link) => {
+            const isActive = link.getAttribute('href') === hash;
+
+            link.classList.toggle('active', isActive);
+
+            if (isActive) {
+                link.setAttribute('aria-current', 'location');
+            } else {
+                link.removeAttribute('aria-current');
+            }
+        });
+    };
+
+    navigationLinks.forEach((link) => {
+        link.addEventListener('click', (event) => {
+            const sectionHash = link.getAttribute('href');
+
+            setActiveNavigationLink(sectionHash);
+
+            if (
+                !navbarCollapse?.classList.contains('show')
+                || !window.matchMedia('(max-width: 991.98px)').matches
+            ) {
+                return;
+            }
+
+            event.preventDefault();
+
+            navbarCollapse.addEventListener('hidden.bs.collapse', () => {
+                if (window.location.hash !== sectionHash) {
+                    window.history.pushState(null, '', sectionHash);
+                }
+
+                document.querySelector(sectionHash)?.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start',
+                });
+            }, { once: true });
+
+            navbarToggler?.click();
+        });
+    });
+
+    if ('IntersectionObserver' in window) {
+        const sectionObserver = new IntersectionObserver((entries) => {
+            const visibleSection = entries
+                .filter((entry) => entry.isIntersecting)
+                .sort((first, second) => first.boundingClientRect.top - second.boundingClientRect.top)[0]
+                ?.target;
+
+            if (visibleSection?.id) {
+                setActiveNavigationLink(`#${visibleSection.id}`);
+            }
+        }, {
+            rootMargin: '-25% 0px -65% 0px',
+        });
+
+        navigationSections.forEach((section) => sectionObserver.observe(section));
+    }
+}
