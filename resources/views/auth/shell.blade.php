@@ -48,7 +48,7 @@
                                         id="login-email"
                                         name="email"
                                         value="{{ $isRegisterPage ? '' : old('email') }}"
-                                        placeholder="nama@perusahaan.com"
+                                        placeholder="Email anda"
                                         autocomplete="email"
                                         required
                                         @if (! $isRegisterPage) autofocus @endif
@@ -136,7 +136,7 @@
                                         id="register-email"
                                         name="email"
                                         value="{{ $isRegisterPage ? old('email') : '' }}"
-                                        placeholder="nama@perusahaan.com"
+                                        placeholder="Email anda"
                                         autocomplete="email"
                                         required
                                     >

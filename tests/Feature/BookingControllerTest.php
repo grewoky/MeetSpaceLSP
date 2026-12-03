@@ -63,6 +63,28 @@ it('renders the booking date minimum and hourly start options in WIB', function 
         ->assertSee('Tarif Rp50.000 per jam.');
 });
 
+it('preselects the room opened from the employee room list', function () {
+    [$employee, $firstRoom] = createBookingTestEmployeeAndRoom();
+    $secondRoom = Room::create([
+        'name' => 'Ruang Diskusi',
+        'description' => 'Ruang untuk diskusi',
+        'capacity' => 6,
+        'location' => 'Lantai 3',
+        'status' => 'available',
+    ]);
+
+    $this->actingAs($employee)
+        ->get(route('employee.rooms'))
+        ->assertOk()
+        ->assertSee(route('employee.bookings.create', ['room_id' => $firstRoom->id]), false)
+        ->assertSee(route('employee.bookings.create', ['room_id' => $secondRoom->id]), false);
+
+    $this->get(route('employee.bookings.create', ['room_id' => $secondRoom->id]))
+        ->assertOk()
+        ->assertSee('<option value="'.$secondRoom->id.'" selected>', false)
+        ->assertDontSee('<option value="'.$firstRoom->id.'" selected', false);
+});
+
 it('accepts a future booking start later today in WIB', function () {
     $this->travelTo(Carbon::parse('2026-03-20 10:00:00', 'Asia/Jakarta'));
 

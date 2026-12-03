@@ -14,7 +14,7 @@ use Illuminate\View\View;
 class BookingController extends Controller
 {
     // Menampilkan formulir pemesanan ruangan
-    public function create(): View
+    public function create(Request $request): View
     {
         $rooms = Room::where('status', 'available')
             ->orderBy('name')
@@ -24,6 +24,7 @@ class BookingController extends Controller
 
         return view('employee.bookings.create', [
             'rooms' => $rooms,
+            'selectedRoomId' => $request->query('room_id'),
             'todayWib' => $nowWib->toDateString(),
             'currentTimeWib' => $nowWib->format('H:i'),
         ]);

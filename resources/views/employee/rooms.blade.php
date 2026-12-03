@@ -66,7 +66,7 @@
                                     {{ $room->location }}
                                 </p>
                                 @if ($room->status === 'available')
-                                    <a href="{{ route('employee.bookings.create') }}" class="btn btn-outline-primary btn-sm mt-3">
+                                    <a href="{{ route('employee.bookings.create', ['room_id' => $room->id]) }}" class="btn btn-outline-primary btn-sm mt-3">
                                         Pesan Ruangan
                                     </a>
                                 @endif

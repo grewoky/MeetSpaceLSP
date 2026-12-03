@@ -45,8 +45,6 @@ Tailwind tersedia pada konfigurasi build, tetapi stylesheet aplikasi saat ini me
 
 ![Diagram Use Case MeetSpace](docs/images/use-case-meetspace.png)
 
-
-
 ## Fitur dan Kegunaan
 
 ### a. Halaman utama dan akses
